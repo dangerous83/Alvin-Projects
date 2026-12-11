@@ -376,6 +376,8 @@
   .linkbtn:hover { color: #d8b97c; }
   .toolbar small .linkbtn { margin: 0 0 0 4px; font-size: 13px; }
   .hint { font-size: 12px; color: var(--text-3); margin-top: 8px; }
+  .gate-box .ok { color: #8fd19e; font-size: 13px; min-height: 0; margin: 0 0 10px; }
+  .gate-box .ok:empty { display: none; }
   .gate-box .lock { font-size: 18px; }
   @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
   .gate-box.shake { animation: shake .3s; }
@@ -562,7 +564,7 @@
           <button class="btn" type="submit">+ Add to list</button>
         </form>
         <form class="acctform" id="acctForm" autocomplete="off" hidden>
-          <div class="af-head"><b>Add an account</b><span>Saved privately. Only you and people with Editor access on claude.ai can see this.</span></div>
+          <div class="af-head"><b>Add an account</b><span>Visitors can only see accounts after entering the credentials password (fph).</span></div>
           <div class="af-grid">
             <label>Platform<select id="aPlat"></select></label>
             <label>Handle / page name<input id="aHandle" placeholder="@fourthpacific" maxlength="120"></label>
@@ -592,8 +594,8 @@
     <span class="label gold">Restricted</span>
     <h2>Admin login</h2>
     <p>Sign in to open the admin panel.</p>
-    <input id="gateUser" placeholder="Username" aria-label="Username" autocomplete="off" autocapitalize="none" spellcheck="false" style="margin-bottom:10px">
-    <input type="password" id="gatePw" placeholder="Password" aria-label="Password" autocomplete="off">
+    <input id="gateUser" placeholder="Username or email" aria-label="Username or email" autocomplete="username" autocapitalize="none" spellcheck="false" style="margin-bottom:10px">
+    <input type="password" id="gatePw" placeholder="Password" aria-label="Password" autocomplete="current-password">
     <div class="err" id="gateErr" role="alert"></div>
     <div class="row2">
       <button class="btn" type="button" id="gateCancel">Cancel</button>
@@ -605,18 +607,25 @@
   <form class="gate-box" id="resetForm" autocomplete="off" hidden>
     <div class="lock">↺</div>
     <span class="label gold">Password reset</span>
-    <h2>Reset admin login</h2>
-    <p id="resetIntro">Checking your account…</p>
-    <div id="resetFields" hidden>
-      <input id="rUser" placeholder="Username" aria-label="New username" autocomplete="off" autocapitalize="none" spellcheck="false" style="margin-bottom:10px">
-      <input type="password" id="rPw" placeholder="New password (8+ characters)" aria-label="New password" autocomplete="new-password" style="margin-bottom:10px">
-      <input type="password" id="rPw2" placeholder="Repeat new password" aria-label="Repeat new password" autocomplete="new-password">
-    </div>
+    <h2>Forgot your password?</h2>
+    <p>We'll email a secure reset link to the admin email address.</p>
+    <div class="ok" id="resetMsg" role="status"></div>
     <div class="err" id="resetErr" role="alert"></div>
     <div class="row2">
       <button class="btn" type="button" id="resetBack">Back to login</button>
-      <button class="btn gold" type="submit" id="resetSave" hidden>Save new login</button>
+      <button class="btn gold" type="submit" id="resetSend">Send reset link</button>
     </div>
+  </form>
+  <!-- set a new password (after clicking the emailed link) -->
+  <form class="gate-box" id="newPwForm" autocomplete="off" hidden>
+    <div class="lock">↺</div>
+    <span class="label gold">Password reset</span>
+    <h2>Set a new password</h2>
+    <p>Choose a new admin password.</p>
+    <input type="password" id="nPw" placeholder="New password (8+ characters)" aria-label="New password" autocomplete="new-password" style="margin-bottom:10px">
+    <input type="password" id="nPw2" placeholder="Repeat new password" aria-label="Repeat new password" autocomplete="new-password">
+    <div class="err" id="newPwErr" role="alert"></div>
+    <div class="row2"><button class="btn gold" type="submit">Save new password</button></div>
   </form>
 </div>
 
@@ -654,6 +663,7 @@
   <button class="lb-nav lb-next" id="lbNext" aria-label="Next image">→</button>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
 const START = new Date(2026, 10, 16); // Monday, 16 November 2026
 
@@ -675,7 +685,15 @@ const KINDS = [
   { key: "link",  name: "Links",  plural: "Links",  ico: "↗",   accept: "" },
   { key: "image", name: "Images", plural: "Images", ico: "▦",   accept: "image/*" },
 ];
-const MAX = 32 * 1024 * 1024;
+const MAX_MB = 50, MAX = MAX_MB * 1024 * 1024; // Supabase free plan: 50 MB per file
+
+/* ---------- Supabase connection (these two values are public by design) ---------- */
+const SB_URL = "https://enmqimennndtcufyrlfq.supabase.co";
+const SB_KEY = "sb_publishable_NxIeMewbgAGEHx3vMAO6Rw_P9eTOy7N";
+const BUCKET = "media";
+const ADMIN_EMAIL = "alvinjampazar1983@gmail.com";
+const USERNAMES = { alvin: ADMIN_EMAIL }; // admin can log in with "alvin" or the email
+const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
 const low = k => k.key === "pdf" ? "PDFs" : k.plural.toLowerCase();
 // Company logo in a light tile; falls back to initials if the image can't load.
 const logoTile = (p, size) => `<span class="logo ${size}" data-mono="${esc(p.mono)}"><img src="${esc(p.logo)}" alt="${esc(p.full)} logo"></span>`;
@@ -692,11 +710,11 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const pad = n => String(n).padStart(2, "0");
 const fmtDate = d => d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const fmtSize = b => !b ? "" : b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
-const safeUrl = u => (typeof u === "string" && (u.startsWith("https://") || u.startsWith("/_blob/"))) ? u : null;
+const safeUrl = u => (typeof u === "string" && u.startsWith("https://")) ? u : null;
 const host = u => { try { return new URL(u).host; } catch { return ""; } };
 
 /* ---------- state ---------- */
-let db = null, assets = null, items = [], loaded = false;
+let items = [], loaded = false;
 let route = { project: null, kind: "pdf" };
 const itemsFor = (pid, kind) => items.filter(i => i.project === pid && (!kind || i.kind === kind));
 
@@ -753,11 +771,11 @@ function setStatus(msg, err) { const s = $("#status"); s.textContent = msg || ""
 // Renders one kind of content for one project. admin=true adds Delete buttons.
 function contentHtml(pid, k, admin) {
   const list = itemsFor(pid, k.key);
-  if (!loaded && db) return `<div class="drop">Loading…</div>`;
+  if (!loaded && sb) return `<div class="drop">Loading…</div>`;
   if (!list.length) {
-    if (admin && k.key !== "link") return `<div class="drop" id="drop"><b>No saved ${low(k)} yet</b>Click “Choose files” or drag files here (up to 32 MB each). You can review them before saving.</div>`;
+    if (admin && k.key !== "link") return `<div class="drop" id="drop"><b>No saved ${low(k)} yet</b>Click “Choose files” or drag files here (up to ${MAX_MB} MB each). You can review them before saving.</div>`;
     if (admin) return `<div class="drop"><b>No saved links yet</b>Fill in the form above, click “Add to list”, then Save.</div>`;
-    return `<div class="drop"><b>No ${low(k)} added yet</b>${!db ? "Open this page on claude.ai to see the content." : "Content will appear here soon."}</div>`;
+    return `<div class="drop"><b>No ${low(k)} added yet</b>${!sb ? "Content couldn't load. Check your connection and reload." : "Content will appear here soon."}</div>`;
   }
   const del = it => admin ? `<button class="btn sm danger" data-del="${esc(it.id)}" type="button">Delete</button>` : "";
   if (k.key === "image") return `<div class="gallery">${list.map((it, n) => {
@@ -797,8 +815,9 @@ function renderProjectContent() {
   $("#pSum").innerHTML = KINDS.map(x => `<div><b>${itemsFor(p.id, x.key).length}</b><span>${x.name}</span></div>`).join("");
   const isAcct = route.kind === "acct" && credsOpen;
   const k = KINDS.find(x => x.key === route.kind) || KINDS[0];
+  const cCount = credsOpen ? creds.filter(c => c.project === p.id).length : (credCounts[p.id] || 0);
   $("#kTabs").innerHTML = tabsHtml(p.id, isAcct ? "" : k.key) +
-    `<button class="ktab acct-tab" role="tab" type="button" data-k="acct" aria-selected="${isAcct}">🔒 Credentials${credsOpen ? `<span class="ct">${creds.filter(c => c.project === p.id).length}</span>` : ""}</button>`;
+    `<button class="ktab acct-tab" role="tab" type="button" data-k="acct" aria-selected="${isAcct}">🔒 Credentials<span class="ct">${cCount}</span></button>`;
   if (isAcct) {
     const list = creds.filter(c => c.project === p.id);
     $("#kTitle").innerHTML = `Credentials<small>${list.length} account${list.length === 1 ? "" : "s"} · <button class="linkbtn" type="button" id="lockCreds">Lock</button></small>`;
@@ -812,100 +831,85 @@ function renderProjectContent() {
 $("#kTabs").addEventListener("click", e => {
   const t = e.target.closest(".ktab"); if (!t) return;
   if (t.dataset.k === "acct" && !credsOpen) { showCGate(); return; }
-  route.kind = t.dataset.k; if (route.kind === "acct") watchCreds(); renderProjectContent();
+  route.kind = t.dataset.k; renderProjectContent();
 });
 $("#page").addEventListener("click", e => {
   if (e.target.closest("#lockCreds")) {
-    credsOpen = false; try { sessionStorage.removeItem("fph-creds"); } catch {}
-    if (!unlocked) forgetCreds(); shown.clear(); route.kind = "pdf"; renderProjectContent(); return;
+    credsOpen = false; credsPass = ""; try { sessionStorage.removeItem("fph-creds"); } catch {}
+    if (!unlocked) creds = []; shown.clear(); route.kind = "pdf"; renderProjectContent(); return;
   }
   credClick(e, renderProjectContent);
+  const th = e.target.closest(".thumb"); if (th) openImg(+th.dataset.img, route.project);
 });
-$("#page").addEventListener("click", e => { const th = e.target.closest(".thumb"); if (th) openImg(+th.dataset.img, route.project); });
 
-/* ---------- admin access ---------- */
-// Admin login. Default: username "alvin" (password stored only as a SHA-256 hash).
-// After a reset, the new login is kept in the database (config/admin), which only the site owner can change.
-const DEFAULT_ADMIN = { user: "alvin", hash: "980481581a170f65df575645c8934706c07e3b678d667394bbe550c3cfd41009" };
-const CRED_HASH = "2a424d3e0b26e3e4055d145940ea692620d80c6de16fe962d471d33b79a28588"; // password for viewing credentials
-let adminCfg = DEFAULT_ADMIN, userApi = null;
-let unlocked = false, credsOpen = false;
-try { unlocked = sessionStorage.getItem("fph-admin") === "1"; credsOpen = sessionStorage.getItem("fph-creds") === "1"; } catch {}
-async function hash(s) {
-  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
-  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
-}
+/* ---------- admin login (Supabase Auth) ---------- */
 const shake = el => { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); };
 const gate = $("#gate");
-function showLogin() { $("#gateForm").hidden = false; $("#resetForm").hidden = true; }
-function showGate() { gate.hidden = false; showLogin(); $("#gateUser").value = ""; $("#gatePw").value = ""; $("#gateErr").textContent = ""; setTimeout(() => $("#gateUser").focus(), 30); }
+const GATE_FORMS = ["#gateForm", "#resetForm", "#newPwForm"];
+function showForm(id) { GATE_FORMS.forEach(f => $(f).hidden = f !== id); }
+function showGate() { gate.hidden = false; showForm("#gateForm"); $("#gateUser").value = ""; $("#gatePw").value = ""; $("#gateErr").textContent = ""; setTimeout(() => $("#gateUser").focus(), 30); }
 function hideGate() { gate.hidden = true; }
 $("#adminBtn").addEventListener("click", () => { if (unlocked) location.hash = "admin"; else showGate(); });
 $("#gateCancel").addEventListener("click", () => { hideGate(); if (location.hash === "#admin") location.hash = "top"; });
-gate.addEventListener("click", e => { if (e.target === gate) $("#gateCancel").click(); });
+gate.addEventListener("click", e => { if (e.target === gate && $("#newPwForm").hidden) $("#gateCancel").click(); });
 $("#gateForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const u = $("#gateUser").value.trim().toLowerCase(), pw = $("#gatePw").value;
-  let ok = false;
-  try { ok = u === adminCfg.user && await hash(pw) === adminCfg.hash; } catch {}
-  if (ok) {
-    unlocked = true; try { sessionStorage.setItem("fph-admin", "1"); } catch {}
-    hideGate();
-    if (location.hash === "#admin") onRoute(); else location.hash = "admin";
-  } else {
+  if (!sb) { $("#gateErr").textContent = "Can't reach the database right now. Check your connection."; return; }
+  const u = $("#gateUser").value.trim().toLowerCase();
+  const email = USERNAMES[u] || u;
+  const b = e.target.querySelector('button[type=submit]'); b.disabled = true;
+  const { data, error } = await sb.auth.signInWithPassword({ email, password: $("#gatePw").value });
+  b.disabled = false;
+  if (error || !data.session || data.session.user.email !== ADMIN_EMAIL) {
+    if (data && data.session) await sb.auth.signOut();
     $("#gateErr").textContent = "Incorrect username or password.";
-    shake($("#gateForm")); $("#gatePw").select();
+    shake($("#gateForm")); $("#gatePw").select(); return;
   }
+  setAdmin(data.session); hideGate();
+  if (location.hash === "#admin") onRoute(); else location.hash = "admin";
 });
-$("#logoutBtn").addEventListener("click", () => { unlocked = false; forgetCreds(); try { sessionStorage.removeItem("fph-admin"); } catch {} location.hash = "top"; });
+$("#logoutBtn").addEventListener("click", async () => { if (sb) await sb.auth.signOut(); setAdmin(null); location.hash = "top"; });
 
-/* forgot password: only the site owner (signed in to claude.ai) can set a new login */
-$("#forgotBtn").addEventListener("click", async () => {
-  $("#gateForm").hidden = true; $("#resetForm").hidden = false;
-  $("#resetErr").textContent = ""; $("#resetFields").hidden = true; $("#resetSave").hidden = true;
-  $("#resetIntro").textContent = "Checking your account…";
-  let owner = false;
-  try { owner = !!(userApi && db && await userApi.isOwner()); } catch {}
-  if (owner) {
-    $("#resetIntro").textContent = "You're signed in as the site owner, so you can set a new admin username and password.";
-    $("#resetFields").hidden = false; $("#resetSave").hidden = false;
-    $("#rUser").value = adminCfg.user; $("#rPw").value = ""; $("#rPw2").value = "";
-    setTimeout(() => $("#rPw").focus(), 30);
-  } else {
-    $("#resetIntro").textContent = "Only the site owner can reset the admin login. Open this page on claude.ai while signed in to the owner's account, then click “Forgot password?” again.";
-  }
-});
-$("#resetBack").addEventListener("click", () => { showLogin(); setTimeout(() => $("#gateUser").focus(), 30); });
+/* forgot password → Supabase emails a reset link to the admin address */
+$("#forgotBtn").addEventListener("click", () => { showForm("#resetForm"); $("#resetErr").textContent = ""; $("#resetMsg").textContent = ""; });
+$("#resetBack").addEventListener("click", () => { showForm("#gateForm"); setTimeout(() => $("#gateUser").focus(), 30); });
 $("#resetForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const u = $("#rUser").value.trim().toLowerCase(), p1 = $("#rPw").value, p2 = $("#rPw2").value;
-  if (!/^[a-z0-9._-]{3,40}$/.test(u)) { $("#resetErr").textContent = "Username: 3–40 letters, numbers, dots, dashes or underscores."; return; }
-  if (p1.length < 8) { $("#resetErr").textContent = "Password must be at least 8 characters."; return; }
-  if (p1 !== p2) { $("#resetErr").textContent = "The two passwords don't match."; return; }
-  const b = $("#resetSave"); b.disabled = true;
-  try {
-    const cfg = { user: u, hash: await hash(p1), updatedAt: Date.now() };
-    await db.doc("config/admin").set(cfg);
-    adminCfg = cfg;
-    showLogin(); $("#gateUser").value = u; $("#gatePw").value = "";
-    $("#gateErr").textContent = "✓ New login saved. Log in with your new password.";
-    setTimeout(() => $("#gatePw").focus(), 30);
-  } catch (err) { $("#resetErr").textContent = "Could not save: " + (err && err.message || "error"); }
+  if (!sb) return;
+  const b = $("#resetSend"); b.disabled = true; $("#resetErr").textContent = "";
+  const redirectTo = location.origin + location.pathname;
+  const { error } = await sb.auth.resetPasswordForEmail(ADMIN_EMAIL, { redirectTo });
   b.disabled = false;
+  if (error) $("#resetErr").textContent = "Couldn't send the email: " + error.message;
+  else $("#resetMsg").textContent = "✓ Reset link sent to the admin email. Open it on this device to set a new password.";
+});
+$("#newPwForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const p1 = $("#nPw").value, p2 = $("#nPw2").value;
+  if (p1.length < 8) { $("#newPwErr").textContent = "Password must be at least 8 characters."; return; }
+  if (p1 !== p2) { $("#newPwErr").textContent = "The two passwords don't match."; return; }
+  const b = e.target.querySelector('button[type=submit]'); b.disabled = true;
+  const { data, error } = await sb.auth.updateUser({ password: p1 });
+  b.disabled = false;
+  if (error) { $("#newPwErr").textContent = "Couldn't save: " + error.message; return; }
+  history.replaceState(null, "", location.pathname + "#admin");
+  hideGate(); setAdmin({ user: data.user }); onRoute();
+  setStatus("✓ New password saved. You're logged in.");
 });
 
-/* credentials unlock for project pages (password: fph) */
+/* credentials unlock for project pages (password checked on the server) */
 const cgate = $("#cgate");
 function showCGate() { cgate.hidden = false; $("#cgatePw").value = ""; $("#cgateErr").textContent = ""; setTimeout(() => $("#cgatePw").focus(), 30); }
 $("#cgateCancel").addEventListener("click", () => { cgate.hidden = true; });
 cgate.addEventListener("click", e => { if (e.target === cgate) cgate.hidden = true; });
 $("#cgateForm").addEventListener("submit", async e => {
   e.preventDefault();
-  let ok = false;
-  try { ok = await hash($("#cgatePw").value.trim().toLowerCase()) === CRED_HASH; } catch {}
+  if (!sb) { $("#cgateErr").textContent = "Can't reach the database right now."; return; }
+  const pass = $("#cgatePw").value;
+  const { data: ok } = await sb.rpc("check_creds_pass", { p_pass: pass });
   if (ok) {
-    credsOpen = true; try { sessionStorage.setItem("fph-creds", "1"); } catch {}
-    cgate.hidden = true; route.kind = "acct"; watchCreds(); renderProjectContent();
+    credsOpen = true; credsPass = pass; try { sessionStorage.setItem("fph-creds", pass); } catch {}
+    cgate.hidden = true; route.kind = "acct"; await loadCreds(); renderProjectContent();
   } else { $("#cgateErr").textContent = "Incorrect password."; shake($("#cgateForm")); $("#cgatePw").select(); }
 });
 
@@ -913,11 +917,9 @@ $("#cgateForm").addEventListener("submit", async e => {
 const adm = { project: projects[0].id, kind: "pdf" };
 function renderAdmin() {
   const p = projects.find(x => x.id === adm.project), k = KINDS.find(x => x.key === adm.kind);
-  const canWrite = !!(assets && db);
-  watchCreds();
+  const canWrite = !!(sb && unlocked);
   const note = $("#adNote");
-  if (!db) { note.hidden = false; note.textContent = "Uploading works only when this page is opened on claude.ai while signed in."; }
-  else if (!assets) { note.hidden = false; note.textContent = "Your account can view but not upload. Only the site owner and people given Editor access on claude.ai can upload or delete."; }
+  if (!sb) { note.hidden = false; note.textContent = "Can't reach the database right now. Check your internet connection and reload."; }
   else note.hidden = true;
   $("#adSide").innerHTML = `<span class="label">Projects</span>` + projects.map(x =>
     `<button class="ad-proj" type="button" data-p="${x.id}" aria-current="${x.id === p.id}" style="--c:${x.color}">${logoTile(x, "xs")}${esc(x.full)}<span class="n">${itemsFor(x.id).length}${pending.some(q => q.project === x.id) ? '<span class="unsaved" title="Unsaved items"></span>' : ""}</span></button>`).join("");
@@ -927,9 +929,9 @@ function renderAdmin() {
   $("#adTabs").innerHTML = (k ? tabsHtml(p.id, k.key) : tabsHtml(p.id, "")) +
     `<button class="ktab acct-tab" role="tab" type="button" data-k="acct" aria-selected="${adm.kind === "acct"}">🔒 Accounts<span class="ct">${accts.length}</span></button>`;
   const isAcct = adm.kind === "acct";
-  $("#acctForm").hidden = !isAcct || !db;
+  $("#acctForm").hidden = !isAcct || !canWrite;
   if (isAcct) {
-    $("#adKTitle").innerHTML = `Accounts &amp; logins<small>${accts.length} saved · private, admin only</small>`;
+    $("#adKTitle").innerHTML = `Accounts &amp; logins<small>${accts.length} saved · visitors need the credentials password to see them</small>`;
     $("#linkForm").hidden = true; $("#adAdd").innerHTML = "";
     $("#adContent").innerHTML = acctsHtml(accts);
     return;
@@ -941,24 +943,25 @@ function renderAdmin() {
   $("#adContent").innerHTML = contentHtml(p.id, k, canWrite);
 }
 
-/* ---------- ACCOUNTS (private: only the owner and Editors can read these on the server) ---------- */
-let creds = [], credsSub = null;
+/* ---------- ACCOUNTS ---------- */
+let creds = [], credCounts = {}, credsPass = "";
 const shown = new Set();
 const PLATFORMS = ["Facebook", "Instagram", "TikTok", "YouTube", "X (Twitter)", "LinkedIn", "Threads", "Email", "Website / Hosting", "Domain", "Meta Business Suite", "Google", "Other"];
 $("#aPlat").innerHTML = PLATFORMS.map(p => `<option>${esc(p)}</option>`).join("");
-function forgetCreds() { if (credsSub) { credsSub(); credsSub = null; } creds = []; shown.clear(); }
-function watchCreds() {
-  if (credsSub || !db || !(unlocked || credsOpen)) return;
-  credsSub = () => {};
-  const unsub = db.collection("creds").onSnapshot(snap => {
-    creds = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-    if (!$("#admin").hidden) renderAdmin();
-    if (route.project) renderProjectContent();
-  }, () => {});
-  credsSub = unsub;
+async function loadCreds() {
+  if (!sb) return;
+  if (unlocked) {
+    const { data } = await sb.from("creds").select("*").order("created_at");
+    creds = data || [];
+  } else if (credsOpen && credsPass) {
+    const all = await Promise.all(projects.map(p => sb.rpc("get_creds", { p_project: p.id, p_pass: credsPass })));
+    creds = all.flatMap(r => r.data || []);
+  } else creds = [];
+  const { data: counts } = await sb.rpc("creds_counts");
+  credCounts = Object.fromEntries((counts || []).map(r => [r.project, Number(r.n)]));
 }
 function acctsHtml(list, admin = true) {
-  if (!db) return `<div class="drop"><b>Accounts are available on claude.ai</b>Open this page on claude.ai while signed in.</div>`;
+  if (!sb) return `<div class="drop"><b>Can't reach the database</b>Check your connection and reload.</div>`;
   if (!list.length) return `<div class="drop"><b>No accounts saved for this company yet</b>${admin ? "Use the form above to add a social media account, email or website login." : "Accounts will appear here once they're added."}</div>`;
   return `<div class="accts">${list.map(c => {
     const u = safeUrl(c.url);
@@ -977,26 +980,23 @@ function acctsHtml(list, admin = true) {
 }
 $("#acctForm").addEventListener("submit", async e => {
   e.preventDefault();
-  if (!unlocked || !db) return;
+  if (!unlocked || !sb) return;
   const v = id => $(id).value.trim();
   const url = v("#aUrl");
   if (url && !url.startsWith("https://")) { setStatus("The profile URL must start with https://", true); return; }
   if (!v("#aLogin") && !v("#aHandle") && !url) { setStatus("Add at least a login/email, a handle or a URL.", true); return; }
   const b = $("#aSave"); b.disabled = true; b.textContent = "Saving…";
-  try {
-    const rec = { project: adm.project, platform: $("#aPlat").value, handle: v("#aHandle"), login: v("#aLogin"),
-      password: $("#aPass").value, url, recovery: v("#aRec"), notes: v("#aNotes"), createdAt: Date.now() };
-    const pub = !!(url && $("#aPublic").checked);
-    await db.collection("creds").add(rec);
-    if (pub) {
-      await db.collection("items").add({ project: adm.project, kind: "link", label: rec.platform + (rec.handle ? " · " + rec.handle : ""), url, createdAt: Date.now() });
-    }
-    e.target.reset();
-    setStatus(`✓ ${rec.platform} account saved.` + (pub ? " Its profile link is also shown on the public page." : ""));
-  } catch (err) { setStatus("Could not save: " + (err && err.message || "error"), true); }
+  const rec = { project: adm.project, platform: $("#aPlat").value, handle: v("#aHandle"), login: v("#aLogin"),
+    password: $("#aPass").value, url, recovery: v("#aRec"), notes: v("#aNotes") };
+  const pub = !!(url && $("#aPublic").checked);
+  const { error } = await sb.from("creds").insert(rec);
+  if (!error && pub) await sb.from("items").insert({ project: adm.project, kind: "link", label: rec.platform + (rec.handle ? " · " + rec.handle : ""), url });
   b.disabled = false; b.textContent = "Save account";
+  if (error) { setStatus("Could not save: " + error.message, true); return; }
+  e.target.reset();
+  setStatus(`✓ ${rec.platform} account saved.` + (pub ? " Its profile link is also shown on the public page." : ""));
+  await Promise.all([loadCreds(), loadItems()]); refresh();
 });
-// Show / Copy buttons on account cards (admin panel and project pages)
 async function credClick(e, rerender) {
   const s = e.target.closest("[data-show]");
   if (s) { shown.has(s.dataset.show) ? shown.delete(s.dataset.show) : shown.add(s.dataset.show); rerender(); return true; }
@@ -1015,8 +1015,9 @@ $("#adContent").addEventListener("click", async e => {
   const d = e.target.closest("[data-cdel]");
   if (d) {
     if (d.dataset.confirm !== "1") { d.dataset.confirm = "1"; d.textContent = "Confirm delete"; setTimeout(() => { if (d.isConnected) { d.dataset.confirm = ""; d.textContent = "Delete"; } }, 4000); return; }
-    try { await db.doc("creds/" + d.dataset.cdel).delete(); shown.delete(d.dataset.cdel); setStatus("Account deleted."); }
-    catch (err) { setStatus("Could not delete: " + (err && err.message || "error"), true); }
+    const { error } = await sb.from("creds").delete().eq("id", d.dataset.cdel);
+    if (error) setStatus("Could not delete: " + error.message, true);
+    else { shown.delete(d.dataset.cdel); setStatus("Account deleted."); await loadCreds(); renderAdmin(); }
   }
 });
 $("#adSide").addEventListener("click", e => { const b = e.target.closest(".ad-proj"); if (b) { adm.project = b.dataset.p; adm.kind = "pdf"; setStatus(""); renderAdmin(); renderPending(); } });
@@ -1070,8 +1071,8 @@ function stageFiles(files) {
     t: ++pseq, project, kind, file: f, label: f.name.replace(/\.[^.]+$/, ""),
     preview: kind === "image" ? URL.createObjectURL(f) : null,
   }));
-  setStatus(ok.length ? `${ok.length} file${ok.length > 1 ? "s" : ""} ready. Rename if you like, then click Save.` + (skipped ? ` ${skipped} skipped (wrong type or over 32 MB).` : "")
-    : `${skipped} file${skipped > 1 ? "s" : ""} skipped (wrong type or over 32 MB).`, !ok.length);
+  setStatus(ok.length ? `${ok.length} file${ok.length > 1 ? "s" : ""} ready. Rename if you like, then click Save.` + (skipped ? ` ${skipped} skipped (wrong type or over ${MAX_MB} MB).` : "")
+    : `${skipped} file${skipped > 1 ? "s" : ""} skipped (wrong type or over ${MAX_MB} MB).`, !ok.length);
   renderPending(); renderAdmin();
 }
 function dropPending(test) {
@@ -1092,10 +1093,11 @@ function renderPending() {
         ${p.error ? `<div class="err">${esc(p.error)}</div>` : ""}</div>
       <button class="btn sm danger" type="button" data-rm="${p.t}" ${saving ? "disabled" : ""}>Remove</button></div>`).join("") +
     `<div class="pend-acts"><button class="btn" id="discardBtn" type="button" ${saving ? "disabled" : ""}>Discard</button>
-      <button class="btn gold" id="saveBtn" type="button" ${saving || !(db && (assets || k.key === "link")) ? "disabled" : ""}>${saving ? "Saving…" : `Save ${list.length} item${list.length > 1 ? "s" : ""}`}</button></div>`;
+      <button class="btn gold" id="saveBtn" type="button" ${saving || !sb ? "disabled" : ""}>${saving ? "Saving…" : `Save ${list.length} item${list.length > 1 ? "s" : ""}`}</button></div>`;
 }
+const safeName = n => n.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(-80) || "file";
 async function savePending() {
-  if (saving || !unlocked || !db) return;
+  if (saving || !unlocked || !sb) return;
   const list = pending.filter(p => p.project === adm.project && p.kind === adm.kind);
   if (!list.length) return;
   saving = true; renderPending();
@@ -1105,12 +1107,15 @@ async function savePending() {
     try {
       const label = (p.label || "").trim() || (p.file ? p.file.name : host(p.url));
       if (p.file) {
-        if (!assets) throw new Error("Your account cannot upload files.");
-        const a = await assets.upload(p.file);
-        await db.collection("items").add({ project: p.project, kind: p.kind, label, assetId: a.id,
-          url: a.url || "/_blob/" + a.id, size: a.sizeBytes || p.file.size, type: a.contentType || p.file.type, createdAt: Date.now() });
+        const path = `${p.project}/${p.kind}/${Date.now()}-${safeName(p.file.name)}`;
+        const up = await sb.storage.from(BUCKET).upload(path, p.file, { contentType: p.file.type || undefined, upsert: false });
+        if (up.error) throw up.error;
+        const url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+        const ins = await sb.from("items").insert({ project: p.project, kind: p.kind, label, url, path, size: p.file.size, type: p.file.type });
+        if (ins.error) { await sb.storage.from(BUCKET).remove([path]); throw ins.error; }
       } else {
-        await db.collection("items").add({ project: p.project, kind: "link", label, url: p.url, createdAt: Date.now() });
+        const ins = await sb.from("items").insert({ project: p.project, kind: "link", label, url: p.url });
+        if (ins.error) throw ins.error;
       }
       if (p.preview) URL.revokeObjectURL(p.preview);
       pending = pending.filter(q => q !== p); done++;
@@ -1118,8 +1123,8 @@ async function savePending() {
   }
   saving = false;
   const failed = list.length - done;
-  setStatus(failed ? `${done} saved · ${failed} not saved (see below).` : `✓ ${done} item${done > 1 ? "s" : ""} saved.`, failed > 0);
-  renderPending(); renderAdmin();
+  setStatus(failed ? `${done} saved · ${failed} not saved (see below).` : `✓ ${done} item${done > 1 ? "s" : ""} saved — live on the site now.`, failed > 0);
+  await loadItems(); renderPending(); refresh();
 }
 $("#linkForm").addEventListener("submit", e => {
   e.preventDefault();
@@ -1134,12 +1139,12 @@ $("#linkForm").addEventListener("submit", e => {
 });
 window.addEventListener("beforeunload", e => { if (pending.length) { e.preventDefault(); e.returnValue = ""; } });
 async function removeItem(id) {
-  const it = items.find(x => x.id === id); if (!it || !unlocked) return;
-  try {
-    await db.doc("items/" + id).delete();
-    if (it.assetId && assets) { try { await assets.delete(it.assetId); } catch {} }
-    setStatus(`Deleted “${it.label}”.`);
-  } catch (err) { setStatus("Could not delete: " + (err && err.message || "error"), true); }
+  const it = items.find(x => x.id === id); if (!it || !unlocked || !sb) return;
+  const { error } = await sb.from("items").delete().eq("id", id);
+  if (error) { setStatus("Could not delete: " + error.message, true); return; }
+  if (it.path) await sb.storage.from(BUCKET).remove([it.path]);
+  setStatus(`Deleted “${it.label}”.`);
+  await loadItems(); refresh();
 }
 
 /* ---------- image viewer ---------- */
@@ -1161,7 +1166,8 @@ $("#lbPrev").addEventListener("click", () => openImg(imgIdx - 1));
 $("#lbNext").addEventListener("click", () => openImg(imgIdx + 1));
 lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb-stage")) closeImg(); });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && !gate.hidden) { $("#gateCancel").click(); return; }
+  if (e.key === "Escape" && !gate.hidden && $("#newPwForm").hidden) { $("#gateCancel").click(); return; }
+  if (e.key === "Escape" && !cgate.hidden) { cgate.hidden = true; return; }
   if (!lb.classList.contains("open")) return;
   if (e.key === "Escape") closeImg();
   else if (e.key === "ArrowLeft") openImg(imgIdx - 1);
@@ -1172,10 +1178,11 @@ document.addEventListener("keydown", e => {
 function show(view) { ["home", "page", "admin"].forEach(v => $("#" + v).hidden = v !== view); }
 function onRoute() {
   const h = location.hash.slice(1);
+  if (/access_token=|error_description=|type=recovery/.test(h)) return; // auth link, handled by Supabase
   document.querySelectorAll("video").forEach(v => v.pause());
   if (h !== "admin") shown.clear();
   if (h === "admin") {
-    if (!unlocked) { show("home"); showGate(); return; }
+    if (!unlocked) { show("home"); if (authReady) showGate(); return; }
     route.project = null; show("admin"); document.title = "Admin Panel — Work Portfolio";
     renderAdmin(); renderPending(); window.scrollTo(0, 0); return;
   }
@@ -1196,29 +1203,41 @@ window.addEventListener("hashchange", onRoute);
 $("#burger").addEventListener("click", () => { const o = $("#menu").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); });
 $("#menu").addEventListener("click", e => { if (e.target.tagName === "A") $("#menu").classList.remove("open"); });
 
-/* ---------- data ---------- */
+/* ---------- data (Supabase) ---------- */
+let unlocked = false, credsOpen = false, authReady = false;
+try { credsPass = sessionStorage.getItem("fph-creds") || ""; credsOpen = !!credsPass; } catch {}
+function setAdmin(session) {
+  const was = unlocked;
+  unlocked = !!(session && session.user && session.user.email === ADMIN_EMAIL);
+  if (was !== unlocked) loadCreds().then(refresh);
+}
 function refresh() {
   renderHome();
   if (route.project) renderProjectContent();
   if (!$("#admin").hidden) renderAdmin();
 }
+async function loadItems() {
+  if (!sb) return;
+  const { data, error } = await sb.from("items").select("*").order("created_at");
+  if (!error) items = data || [];
+  loaded = true;
+}
 async function connect() {
-  const use = window.claude && window.claude.use;
-  if (!use) { loaded = true; refresh(); return; }
-  [db, assets, userApi] = await Promise.all([use("db").catch(() => null), use("assets").catch(() => null), use("user").catch(() => null)]);
-  if (!db) { loaded = true; refresh(); return; }
-  // admin login saved by a password reset (falls back to the default login)
-  db.doc("config/admin").onSnapshot(s => {
-    const d = s.exists && s.data();
-    adminCfg = d && typeof d.user === "string" && typeof d.hash === "string" ? { user: d.user, hash: d.hash } : DEFAULT_ADMIN;
-  }, () => {});
-  if (credsOpen) watchCreds();
-  const timer = setTimeout(() => { if (!loaded) { loaded = true; refresh(); } }, 10000);
-  db.collection("items").onSnapshot(snap => {
-    items = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-    if (!snap.metadata.fromCache) { loaded = true; clearTimeout(timer); }
-    refresh();
-  }, () => { loaded = true; clearTimeout(timer); refresh(); });
+  if (!sb) { loaded = true; refresh(); return; }
+  sb.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      gate.hidden = false; showForm("#newPwForm"); $("#newPwErr").textContent = "";
+      setTimeout(() => $("#nPw").focus(), 30); return;
+    }
+    setAdmin(session);
+  });
+  const { data: { session } } = await sb.auth.getSession();
+  setAdmin(session); authReady = true;
+  await Promise.all([loadItems(), loadCreds()]);
+  refresh(); onRoute();
+  // live updates: refresh when anything changes, and when the tab comes back into view
+  sb.channel("items-live").on("postgres_changes", { event: "*", schema: "public", table: "items" }, async () => { await loadItems(); refresh(); }).subscribe();
+  document.addEventListener("visibilitychange", async () => { if (!document.hidden) { await Promise.all([loadItems(), loadCreds()]); refresh(); } });
 }
 
 onRoute();
