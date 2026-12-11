@@ -316,7 +316,7 @@
     .ktabs .wrap { flex-wrap: wrap; }
     .ktabs .ktab:not(.acct-tab) { flex: 1 1 22%; }
     .ktab.acct-tab { flex: 1 1 100%; margin: 4px 12px 12px !important; flex-direction: row !important; justify-content: center; font-size: 12px !important; }
-    .ad-tabs { flex-wrap: wrap; }
+    .cp-tabs { flex-wrap: wrap; }
   }
   .acctform { border: 1px solid var(--line-2); background: var(--bg-alt); margin-bottom: 28px; }
   .af-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
@@ -385,37 +385,37 @@
   @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
   .gate-box.shake { animation: shake .3s; }
 
-  .ad-head { border-bottom: 1px solid var(--line); background: var(--bg-alt); }
-  .ad-head .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 32px 0; flex-wrap: wrap; }
-  .ad-head h1 { font-size: 30px; font-weight: 600; letter-spacing: -.03em; margin: 6px 0 0; }
-  .ad-head .acts { display: flex; gap: 10px; }
-  .ad-note { margin-top: 24px; padding: 14px 18px; border: 1px solid var(--line-2); border-left: 2px solid var(--red); color: var(--text-2); font-size: 14px; }
-  .ad-grid { display: grid; grid-template-columns: 280px 1fr; gap: 40px; padding: 40px 0 96px; }
-  .ad-side { border: 1px solid var(--line); align-self: start; position: sticky; top: 88px; }
-  .ad-side .label { display: block; padding: 14px 18px; border-bottom: 1px solid var(--line); }
-  .ad-proj { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 14px 18px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; color: var(--text-2); }
-  .ad-proj:last-child { border-bottom: 0; }
-  .ad-proj:hover { background: var(--bg-alt); color: var(--text); }
-  .ad-proj[aria-current="true"] { background: var(--gold-bg); color: var(--text); box-shadow: inset 2px 0 0 var(--gold); }
-  .ad-proj .n { margin-left: auto; font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
-  .ad-main h2 { font-size: 26px; font-weight: 600; letter-spacing: -.03em; margin: 0 0 4px; display: flex; align-items: center; gap: 12px; }
-  .ad-main .sub { color: var(--text-3); font-size: 13px; margin-bottom: 24px; }
-  .ad-tabs { display: flex; border-bottom: 1px solid var(--line); margin-bottom: 24px; overflow-x: auto; }
-  .ad-tabs .ktab { padding: 14px 20px 12px; }
+  .cp-head { border-bottom: 1px solid var(--line); background: var(--bg-alt); }
+  .cp-head .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 32px 0; flex-wrap: wrap; }
+  .cp-head h1 { font-size: 30px; font-weight: 600; letter-spacing: -.03em; margin: 6px 0 0; }
+  .cp-head .acts { display: flex; gap: 10px; }
+  .cp-note { margin-top: 24px; padding: 14px 18px; border: 1px solid var(--line-2); border-left: 2px solid var(--red); color: var(--text-2); font-size: 14px; }
+  .cp-grid { display: grid; grid-template-columns: 280px 1fr; gap: 40px; padding: 40px 0 96px; }
+  .cp-side { border: 1px solid var(--line); align-self: start; position: sticky; top: 88px; }
+  .cp-side .label { display: block; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .cp-proj { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 14px 18px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; color: var(--text-2); }
+  .cp-proj:last-child { border-bottom: 0; }
+  .cp-proj:hover { background: var(--bg-alt); color: var(--text); }
+  .cp-proj[aria-current="true"] { background: var(--gold-bg); color: var(--text); box-shadow: inset 2px 0 0 var(--gold); }
+  .cp-proj .n { margin-left: auto; font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .cp-main h2 { font-size: 26px; font-weight: 600; letter-spacing: -.03em; margin: 0 0 4px; display: flex; align-items: center; gap: 12px; }
+  .cp-main .sub { color: var(--text-3); font-size: 13px; margin-bottom: 24px; }
+  .cp-tabs { display: flex; border-bottom: 1px solid var(--line); margin-bottom: 24px; overflow-x: auto; }
+  .cp-tabs .ktab { padding: 14px 20px 12px; }
 
   @media (max-width: 900px) {
-    .ad-grid { grid-template-columns: 1fr; gap: 24px; }
-    .ad-side { position: static; display: flex; overflow-x: auto; scrollbar-width: none; }
-    .ad-side::-webkit-scrollbar, .ad-tabs::-webkit-scrollbar { display: none; }
-    .ad-tabs { scrollbar-width: none; }
-    .ad-side .label { display: none; }
-    .ad-proj { border-bottom: 0; border-right: 1px solid var(--line); white-space: nowrap; width: auto; }
-    .ad-proj[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--gold); }
+    .cp-grid { grid-template-columns: 1fr; gap: 24px; }
+    .cp-side { position: static; display: flex; overflow-x: auto; scrollbar-width: none; }
+    .cp-side::-webkit-scrollbar, .cp-tabs::-webkit-scrollbar { display: none; }
+    .cp-tabs { scrollbar-width: none; }
+    .cp-side .label { display: none; }
+    .cp-proj { border-bottom: 0; border-right: 1px solid var(--line); white-space: nowrap; width: auto; }
+    .cp-proj[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--gold); }
   }
   @media (max-width: 720px) {
     .nav-right { gap: 10px; }
     .admin-btn { padding: 8px 10px; }
-    .ad-tabs .ktab { flex: 1; padding: 12px 4px; }
+    .cp-tabs .ktab { flex: 1; padding: 12px 4px; }
   }
 </style>
 </head>
@@ -536,7 +536,7 @@
 
 <!-- ================= ADMIN PANEL ================= -->
 <div id="admin" hidden>
-  <div class="ad-head">
+  <div class="cp-head">
     <div class="wrap">
       <div>
         <span class="label gold">Admin Panel</span>
@@ -550,16 +550,16 @@
     </div>
   </div>
   <div class="wrap">
-    <div class="ad-note" id="adNote" hidden></div>
-    <div class="ad-grid">
-      <aside class="ad-side" id="adSide"><span class="label">Projects</span></aside>
-      <div class="ad-main">
-        <h2 id="adTitle"></h2>
-        <div class="sub" id="adSub"></div>
-        <div class="ad-tabs" id="adTabs" role="tablist"></div>
+    <div class="cp-note" id="cpNote" hidden></div>
+    <div class="cp-grid">
+      <aside class="cp-side" id="cpSide"><span class="label">Projects</span></aside>
+      <div class="cp-main">
+        <h2 id="cpTitle"></h2>
+        <div class="sub" id="cpSub"></div>
+        <div class="cp-tabs" id="cpTabs" role="tablist"></div>
         <div class="toolbar">
-          <h2 id="adKTitle" style="font-size:20px"></h2>
-          <div id="adAdd"></div>
+          <h2 id="cpKTitle" style="font-size:20px"></h2>
+          <div id="cpAdd"></div>
         </div>
         <div class="status" id="status" role="status" aria-live="polite"></div>
         <form class="linkform" id="linkForm" hidden>
@@ -583,8 +583,8 @@
             <button class="btn gold" id="aSave" type="submit">Save account</button>
           </div>
         </form>
-        <div class="pending" id="adPending" hidden></div>
-        <div id="adContent"></div>
+        <div class="pending" id="cpPending" hidden></div>
+        <div id="cpContent"></div>
       </div>
     </div>
   </div>
@@ -934,29 +934,29 @@ const adm = { project: projects[0].id, kind: "pdf" };
 function renderAdmin() {
   const p = projects.find(x => x.id === adm.project), k = KINDS.find(x => x.key === adm.kind);
   const canWrite = !!(sb && unlocked);
-  const note = $("#adNote");
+  const note = $("#cpNote");
   if (!sb) { note.hidden = false; note.textContent = "Can't reach the database right now. Check your internet connection and reload."; }
   else note.hidden = true;
-  $("#adSide").innerHTML = `<span class="label">Projects</span>` + projects.map(x =>
-    `<button class="ad-proj" type="button" data-p="${x.id}" aria-current="${x.id === p.id}" style="--c:${x.color}">${logoTile(x, "xs")}${esc(x.full)}<span class="n">${itemsFor(x.id).length}${pending.some(q => q.project === x.id) ? '<span class="unsaved" title="Unsaved items"></span>' : ""}</span></button>`).join("");
-  $("#adTitle").innerHTML = `${logoTile(p, "sm")}${esc(p.full)}`;
-  $("#adSub").textContent = KINDS.map(x => `${itemsFor(p.id, x.key).length} ${x.name}`).join(" · ");
+  $("#cpSide").innerHTML = `<span class="label">Projects</span>` + projects.map(x =>
+    `<button class="cp-proj" type="button" data-p="${x.id}" aria-current="${x.id === p.id}" style="--c:${x.color}">${logoTile(x, "xs")}${esc(x.full)}<span class="n">${itemsFor(x.id).length}${pending.some(q => q.project === x.id) ? '<span class="unsaved" title="Unsaved items"></span>' : ""}</span></button>`).join("");
+  $("#cpTitle").innerHTML = `${logoTile(p, "sm")}${esc(p.full)}`;
+  $("#cpSub").textContent = KINDS.map(x => `${itemsFor(p.id, x.key).length} ${x.name}`).join(" · ");
   const accts = creds.filter(c => c.project === p.id);
-  $("#adTabs").innerHTML = (k ? tabsHtml(p.id, k.key) : tabsHtml(p.id, "")) +
+  $("#cpTabs").innerHTML = (k ? tabsHtml(p.id, k.key) : tabsHtml(p.id, "")) +
     `<button class="ktab acct-tab" role="tab" type="button" data-k="acct" aria-selected="${adm.kind === "acct"}">🔒 Accounts<span class="ct">${accts.length}</span></button>`;
   const isAcct = adm.kind === "acct";
   $("#acctForm").hidden = !isAcct || !canWrite;
   if (isAcct) {
-    $("#adKTitle").innerHTML = `Accounts &amp; logins<small>${accts.length} saved · visitors need the credentials password to see them</small>`;
-    $("#linkForm").hidden = true; $("#adAdd").innerHTML = "";
-    $("#adContent").innerHTML = acctsHtml(accts);
+    $("#cpKTitle").innerHTML = `Accounts &amp; logins<small>${accts.length} saved · visitors need the credentials password to see them</small>`;
+    $("#linkForm").hidden = true; $("#cpAdd").innerHTML = "";
+    $("#cpContent").innerHTML = acctsHtml(accts);
     return;
   }
   const n = itemsFor(p.id, k.key).length;
-  $("#adKTitle").innerHTML = `${k.plural}<small>${n} item${n === 1 ? "" : "s"}</small>`;
+  $("#cpKTitle").innerHTML = `${k.plural}<small>${n} item${n === 1 ? "" : "s"}</small>`;
   $("#linkForm").hidden = !(canWrite && k.key === "link");
-  $("#adAdd").innerHTML = canWrite && k.key !== "link" ? `<button class="btn gold" id="addBtn" type="button">+ Choose ${low(k)}</button>` : "";
-  $("#adContent").innerHTML = contentHtml(p.id, k, canWrite);
+  $("#cpAdd").innerHTML = canWrite && k.key !== "link" ? `<button class="btn gold" id="addBtn" type="button">+ Choose ${low(k)}</button>` : "";
+  $("#cpContent").innerHTML = contentHtml(p.id, k, canWrite);
 }
 
 /* ---------- ACCOUNTS ---------- */
@@ -1026,7 +1026,7 @@ async function credClick(e, rerender) {
   }
   return false;
 }
-$("#adContent").addEventListener("click", async e => {
+$("#cpContent").addEventListener("click", async e => {
   if (await credClick(e, renderAdmin)) return;
   const d = e.target.closest("[data-cdel]");
   if (d) {
@@ -1036,8 +1036,8 @@ $("#adContent").addEventListener("click", async e => {
     else { shown.delete(d.dataset.cdel); setStatus("Account deleted."); await loadCreds(); renderAdmin(); }
   }
 });
-$("#adSide").addEventListener("click", e => { const b = e.target.closest(".ad-proj"); if (b) { adm.project = b.dataset.p; adm.kind = "pdf"; setStatus(""); renderAdmin(); renderPending(); } });
-$("#adTabs").addEventListener("click", e => { const t = e.target.closest(".ktab"); if (t) { adm.kind = t.dataset.k; setStatus(""); renderAdmin(); renderPending(); } });
+$("#cpSide").addEventListener("click", e => { const b = e.target.closest(".cp-proj"); if (b) { adm.project = b.dataset.p; adm.kind = "pdf"; setStatus(""); renderAdmin(); renderPending(); } });
+$("#cpTabs").addEventListener("click", e => { const t = e.target.closest(".ktab"); if (t) { adm.kind = t.dataset.k; setStatus(""); renderAdmin(); renderPending(); } });
 
 const fileIn = $("#fileIn");
 $("#admin").addEventListener("click", e => {
@@ -1061,7 +1061,7 @@ $("#admin").addEventListener("click", e => {
   }
   const th = e.target.closest(".thumb"); if (th) openImg(+th.dataset.img, adm.project);
 });
-$("#adPending").addEventListener("input", e => {
+$("#cpPending").addEventListener("input", e => {
   const inp = e.target.closest(".pname"); if (!inp) return;
   const p = pending.find(q => String(q.t) === inp.dataset.t); if (p) p.label = inp.value;
 });
@@ -1096,7 +1096,7 @@ function dropPending(test) {
   renderPending(); renderAdmin();
 }
 function renderPending() {
-  const box = $("#adPending");
+  const box = $("#cpPending");
   const list = pending.filter(p => p.project === adm.project && p.kind === adm.kind);
   if (!list.length || $("#admin").hidden) { box.hidden = true; box.innerHTML = ""; return; }
   const k = KINDS.find(x => x.key === adm.kind);
