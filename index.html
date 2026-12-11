@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Work Portfolio — Fourth Pacific Holdings | Alvin Jampazar</title>
-<meta name="claude:search" content="A dark, corporate-style work portfolio of seven brand workstreams for Fourth Pacific Holdings. Each project has its own view-only page with PDF, Video, Links and Images tabs and a full-screen image viewer; a password-protected admin panel in the navbar is where content is uploaded and deleted. Features a highlighted start date of Monday, 16 November 2026 and a milestone timeline. Also known as a client portfolio or project showcase.">
+<title>FPH Assets &amp; Artwork — Work Report by Alvin Jampazar</title>
+<meta name="claude:search" content="A dark, corporate-style work report of the assets and artwork produced for seven brand workstreams for Fourth Pacific Holdings. Each project has its own view-only page with PDF, Video, Links and Images tabs and a full-screen image viewer; a password-protected admin panel in the navbar is where content is uploaded and deleted. Features a highlighted start date of Monday, 16 November 2026 and a milestone timeline. Also known as a work report, asset library or project showcase.">
 <link rel="icon" type="image/webp" href="logos/fph.webp">
 <link rel="apple-touch-icon" href="logos/fph.webp">
 <meta name="theme-color" content="#0c0d0f">
@@ -47,6 +47,7 @@
   .mark { display: flex; align-items: center; gap: 14px; }
   .mark .sq { width: 30px; height: 30px; border: 1px solid var(--gold); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--gold); }
   .mark .t1 { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .brand-logo { width: 38px; height: 38px; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(201,168,106,.25)); flex: none; }
   .mark .t2 { font-size: 12px; color: var(--text-3); }
   .menu { display: flex; gap: 32px; }
   .menu a { font-size: 13px; color: var(--text-2); font-weight: 500; position: relative; padding: 22px 0; }
@@ -424,8 +425,8 @@
 <header class="bar">
   <div class="wrap">
     <a class="mark" href="#top">
-      <span class="sq">AJ</span>
-      <span><span class="t1">Alvin Jampazar</span><br><span class="t2">Work Portfolio · FPH</span></span>
+      <img class="brand-logo" src="logos/fph.webp" alt="Fourth Pacific Holdings">
+      <span><span class="t1">Fourth Pacific Holdings</span><br><span class="t2">Assets &amp; Artwork · Work Report</span></span>
     </a>
     <div class="nav-right">
       <nav class="menu" id="menu">
@@ -446,7 +447,7 @@
     <div class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="label gold">Fourth Pacific Holdings · Work Portfolio</span>
+          <span class="label gold">Fourth Pacific Holdings · Assets &amp; Artwork</span>
           <h1>Projects delivered for the FPH group <span>and its brands.</span></h1>
           <p>A complete record of the websites, social media, advertising, video and brand work I have produced for Mr. Kurt Riegnier Ilao and the companies under Fourth Pacific Holdings.</p>
         </div>
@@ -806,7 +807,7 @@ const tabsHtml = (pid, current) => KINDS.map(x => `<button class="ktab" role="ta
 /* ---------- project page (view only) ---------- */
 function renderProject() {
   const i = projects.findIndex(p => p.id === route.project), p = projects[i];
-  document.title = `${p.full} — Work Portfolio | Alvin Jampazar`;
+  document.title = `${p.full} — FPH Assets & Artwork`;
   $("#page").style.setProperty("--c", p.color);
   $("#pCat").textContent = `Project ${pad(i + 1)} / ${pad(projects.length)} · ${p.category}`;
   $("#pTitle").innerHTML = `${logoTile(p, "md")}${esc(p.full)}`;
@@ -1249,7 +1250,7 @@ function onRoute() {
   if (h !== "admin") shown.clear();
   if (h === "admin") {
     if (!unlocked) { show("home"); if (authReady) showGate(); return; }
-    route.project = null; show("admin"); document.title = "Admin Panel — Work Portfolio";
+    route.project = null; show("admin"); document.title = "Admin Panel — FPH Assets & Artwork";
     try { renderAdmin(); renderPending(); } catch (err) { setStatus("Something went wrong showing the admin panel: " + err.message, true); console.error(err); }
     window.scrollTo(0, 0); return;
   }
@@ -1261,7 +1262,7 @@ function onRoute() {
   } else {
     const was = $("#home").hidden;
     route.project = null; show("home");
-    document.title = "Work Portfolio — Fourth Pacific Holdings | Alvin Jampazar";
+    document.title = "FPH Assets & Artwork — Work Report by Alvin Jampazar";
     const target = h && document.getElementById(h);
     if (target) target.scrollIntoView(); else if (was) window.scrollTo(0, 0);
   }
