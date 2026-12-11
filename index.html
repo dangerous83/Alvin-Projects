@@ -612,8 +612,9 @@
     <div class="lock">↺</div>
     <span class="label gold">Password reset</span>
     <h2>Forgot your password?</h2>
-    <p>We'll email a secure reset link to the admin email address.</p>
-    <div class="ok" id="resetMsg" role="status"></div>
+    <p>Enter your admin email address. If it's an admin account, we'll send a secure reset link to that inbox.</p>
+    <input type="email" id="resetEmail" placeholder="Your admin email" aria-label="Admin email" autocomplete="email" autocapitalize="none" spellcheck="false" required>
+    <div class="ok" id="resetMsg" role="status" style="margin-top:10px"></div>
     <div class="err" id="resetErr" role="alert"></div>
     <div class="row2">
       <button class="btn" type="button" id="resetBack">Back to login</button>
@@ -625,7 +626,7 @@
     <div class="lock">↺</div>
     <span class="label gold">Password reset</span>
     <h2>Set a new password</h2>
-    <p>Choose a new admin password.</p>
+    <p>Choose a new password for <strong id="newPwFor">your admin account</strong>.</p>
     <input type="password" id="nPw" placeholder="New password (8+ characters)" aria-label="New password" autocomplete="new-password" style="margin-bottom:10px">
     <input type="password" id="nPw2" placeholder="Repeat new password" aria-label="Repeat new password" autocomplete="new-password">
     <div class="err" id="newPwErr" role="alert"></div>
@@ -865,28 +866,38 @@ $("#gateForm").addEventListener("submit", async e => {
   const b = e.target.querySelector('button[type=submit]'); b.disabled = true;
   const { data, error } = await sb.auth.signInWithPassword({ email, password: $("#gatePw").value });
   b.disabled = false;
-  if (error || !data.session || data.session.user.email !== ADMIN_EMAIL) {
+  const isAdmin = !error && data.session ? await setAdmin(data.session) : false;
+  if (!isAdmin) {
     if (data && data.session) await sb.auth.signOut();
-    $("#gateErr").textContent = "Incorrect username or password.";
+    $("#gateErr").textContent = "Incorrect email or password.";
     shake($("#gateForm")); $("#gatePw").select(); return;
   }
-  setAdmin(data.session); hideGate();
+  hideGate();
   if (location.hash === "#admin") onRoute(); else location.hash = "admin";
 });
-$("#logoutBtn").addEventListener("click", async () => { if (sb) await sb.auth.signOut(); setAdmin(null); location.hash = "top"; });
+$("#logoutBtn").addEventListener("click", async () => { if (sb) await sb.auth.signOut(); await setAdmin(null); location.hash = "top"; });
 
 /* forgot password → Supabase emails a reset link to the admin address */
-$("#forgotBtn").addEventListener("click", () => { showForm("#resetForm"); $("#resetErr").textContent = ""; $("#resetMsg").textContent = ""; });
+$("#forgotBtn").addEventListener("click", () => {
+  showForm("#resetForm"); $("#resetErr").textContent = ""; $("#resetMsg").textContent = "";
+  const u = $("#gateUser").value.trim(); $("#resetEmail").value = u.includes("@") ? u : "";
+  setTimeout(() => $("#resetEmail").focus(), 30);
+});
 $("#resetBack").addEventListener("click", () => { showForm("#gateForm"); setTimeout(() => $("#gateUser").focus(), 30); });
 $("#resetForm").addEventListener("submit", async e => {
   e.preventDefault();
   if (!sb) return;
-  const b = $("#resetSend"); b.disabled = true; $("#resetErr").textContent = "";
-  const redirectTo = location.origin + location.pathname;
-  const { error } = await sb.auth.resetPasswordForEmail(ADMIN_EMAIL, { redirectTo });
+  const email = $("#resetEmail").value.trim().toLowerCase();
+  $("#resetErr").textContent = ""; $("#resetMsg").textContent = "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("#resetErr").textContent = "Enter a valid email address."; return; }
+  const b = $("#resetSend"); b.disabled = true;
+  // Only admin emails get a link; the message is the same either way so the admin list isn't revealed.
+  const { data: allowed } = await sb.rpc("is_admin_email", { p_email: email });
+  let error = null;
+  if (allowed === true) ({ error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }));
   b.disabled = false;
-  if (error) $("#resetErr").textContent = "Couldn't send the email: " + error.message;
-  else $("#resetMsg").textContent = "✓ Reset link sent to the admin email. Open it on this device to set a new password.";
+  if (error) $("#resetErr").textContent = "Couldn't send the email right now: " + error.message;
+  else $("#resetMsg").textContent = "✓ If that email belongs to an admin account, a reset link is on its way. Check the inbox (and spam) for the newest email.";
 });
 $("#newPwForm").addEventListener("submit", async e => {
   e.preventDefault();
@@ -898,7 +909,7 @@ $("#newPwForm").addEventListener("submit", async e => {
   b.disabled = false;
   if (error) { $("#newPwErr").textContent = "Couldn't save: " + error.message; return; }
   history.replaceState(null, "", location.pathname + "#admin");
-  hideGate(); setAdmin({ user: data.user }); onRoute();
+  hideGate(); await setAdmin({ user: data.user }); onRoute();
   setStatus("✓ New password saved. You're logged in.");
 });
 
@@ -1262,10 +1273,16 @@ $("#menu").addEventListener("click", e => { if (e.target.tagName === "A") $("#me
 /* ---------- data (Supabase) ---------- */
 let unlocked = false, credsOpen = false, authReady = false;
 try { credsPass = sessionStorage.getItem("fph-creds") || ""; credsOpen = !!credsPass; } catch {}
-function setAdmin(session) {
+// Admin = signed in with one of the admin emails (the list lives in the database, function is_portfolio_admin).
+async function setAdmin(session) {
   const was = unlocked;
-  unlocked = !!(session && session.user && String(session.user.email || "").toLowerCase() === ADMIN_EMAIL);
-  if (was !== unlocked) loadCreds().then(refresh).catch(() => {});
+  let ok = false;
+  if (sb && session && session.user) {
+    try { const { data } = await sb.rpc("is_portfolio_admin"); ok = data === true; } catch {}
+  }
+  unlocked = ok;
+  if (was !== unlocked) await loadCreds().then(refresh).catch(() => {});
+  return unlocked;
 }
 function refresh() {
   renderHome();
@@ -1282,13 +1299,15 @@ async function connect() {
   if (!sb) { loaded = true; refresh(); return; }
   // Supabase rule: never call the database directly inside this callback (it can lock up), so defer the work.
   sb.auth.onAuthStateChange((event, session) => {
-    setTimeout(() => {
+    setTimeout(async () => {
       if (event === "PASSWORD_RECOVERY") {
+        const em = (session && session.user && session.user.email) || "";
+        $("#newPwFor").textContent = em ? em.replace(/^(.{2}).*(@.*)$/, "$1•••$2") : "your admin account";
         gate.hidden = false; showForm("#newPwForm"); $("#newPwErr").textContent = "";
         setTimeout(() => $("#nPw").focus(), 30); return;
       }
       const was = unlocked;
-      setAdmin(session);
+      await setAdmin(session);
       if (authReady && was !== unlocked) onRoute();
     }, 0);
   });
@@ -1297,7 +1316,7 @@ async function connect() {
     const res = await Promise.race([sb.auth.getSession(), new Promise(r => setTimeout(() => r(null), 8000))]);
     session = res && res.data ? res.data.session : null;
   } catch {}
-  setAdmin(session); authReady = true;
+  await setAdmin(session); authReady = true;
   await Promise.all([loadItems(), loadCreds()]).catch(() => {});
   refresh(); onRoute();
   // safety net: never leave the page empty
