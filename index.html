@@ -543,6 +543,7 @@
         <h1>Manage project content</h1>
       </div>
       <div class="acts">
+        <button class="btn" id="importBtn" type="button" title="Upload a whole folder sorted as project / type / files">⇪ Import folder</button>
         <a class="btn" href="#projects">View site</a>
         <button class="btn danger" id="logoutBtn" type="button">Log out</button>
       </div>
@@ -657,6 +658,7 @@
 </footer>
 
 <input type="file" id="fileIn" multiple hidden>
+<input type="file" id="folderIn" webkitdirectory directory multiple hidden>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
   <div class="lb-top"><span id="lbCount"></span><button class="x" id="lbClose" aria-label="Close image">×</button></div>
@@ -1129,6 +1131,46 @@ async function savePending() {
   setStatus(failed ? `${done} saved · ${failed} not saved (see below).` : `✓ ${done} item${done > 1 ? "s" : ""} saved — live on the site now.`, failed > 0);
   await loadItems(); renderPending(); refresh();
 }
+/* ---- bulk import: a folder laid out as <project>/<pdf|video|image>/<files> ---- */
+let importing = false;
+$("#importBtn").addEventListener("click", () => {
+  if (!unlocked || !sb || importing) return;
+  $("#folderIn").value = ""; $("#folderIn").click();
+});
+$("#folderIn").addEventListener("change", async () => {
+  const files = [...$("#folderIn").files];
+  if (!files.length || !unlocked || !sb) return;
+  const jobs = [], skipped = [];
+  for (const f of files) {
+    const parts = (f.webkitRelativePath || f.name).split("/");
+    if (parts.length < 3 || f.name.startsWith(".")) continue;
+    const kind = parts[parts.length - 2].toLowerCase().replace(/s$/, "");
+    const project = parts[parts.length - 3].toLowerCase();
+    const label = f.name.replace(/\.[^.]+$/, "");
+    if (!projects.some(p => p.id === project) || !["pdf", "video", "image"].includes(kind) || !fits(kind, f) || f.size > MAX) { skipped.push(f.name); continue; }
+    if (items.some(i => i.project === project && i.kind === kind && i.label === label)) { skipped.push(f.name + " (already on the site)"); continue; }
+    jobs.push({ f, project, kind, label });
+  }
+  if (!jobs.length) { setStatus(`Nothing new to import.${skipped.length ? " Skipped: " + skipped.length : ""}`, !!skipped.length); return; }
+  importing = true; $("#importBtn").disabled = true;
+  let done = 0; const failed = [];
+  for (const j of jobs) {
+    setStatus(`Importing ${done + failed.length + 1} of ${jobs.length}: ${j.f.name}…`);
+    try {
+      const path = `${j.project}/${j.kind}/${Date.now()}-${safeName(j.f.name)}`;
+      const up = await sb.storage.from(BUCKET).upload(path, j.f, { contentType: j.f.type || undefined, upsert: false });
+      if (up.error) throw up.error;
+      const url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+      const ins = await sb.from("items").insert({ project: j.project, kind: j.kind, label: j.label, url, path, size: j.f.size, type: j.f.type });
+      if (ins.error) { await sb.storage.from(BUCKET).remove([path]); throw ins.error; }
+      done++;
+    } catch (err) { failed.push(`${j.f.name}: ${err && err.message || "error"}`); }
+  }
+  importing = false; $("#importBtn").disabled = false;
+  await loadItems(); refresh();
+  setStatus(`✓ Imported ${done} of ${jobs.length} files.` + (skipped.length ? ` Skipped ${skipped.length}.` : "") + (failed.length ? ` Failed: ${failed.join("; ")}` : ""), failed.length > 0);
+});
+
 $("#linkForm").addEventListener("submit", e => {
   e.preventDefault();
   if (!unlocked) return;
