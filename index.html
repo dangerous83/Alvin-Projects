@@ -54,6 +54,15 @@
   .menu a:hover { color: var(--text); }
   .menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform .25s; }
   .menu a:hover::after { transform: scaleX(1); }
+  /* the section you're on: gold text + thick gold underline + soft glow */
+  .menu a { transition: color .25s; }
+  .menu a.active { color: var(--gold); }
+  .menu a.active::after { transform: scaleX(1); height: 2px; box-shadow: 0 0 10px rgba(201,168,106,.7); }
+  /* the section you jumped to briefly lights up */
+  @keyframes arrive { 0% { box-shadow: inset 3px 0 0 var(--gold); background: rgba(201,168,106,.07); } 100% { box-shadow: inset 3px 0 0 transparent; background: transparent; } }
+  section.arrive .head, .hero.arrive .hero-grid { animation: arrive 1.6s ease-out; }
+  section { scroll-margin-top: 64px; }
+  @media (max-width: 720px) { .menu a.active { padding-left: 10px; border-left: 2px solid var(--gold); } .menu a.active::after { display: none; } }
   .burger { display: none; width: 40px; height: 40px; border: 1px solid var(--line-2); background: none; cursor: pointer; }
   .burger span { display: block; width: 16px; height: 1px; background: var(--text); margin: 4px auto; }
 
@@ -433,7 +442,6 @@
         <a href="#overview">Overview</a>
         <a href="#projects">Projects</a>
         <a href="#timeline">Timeline</a>
-        <a href="#contact">Contact</a>
       </nav>
       <button class="admin-btn" id="adminBtn" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="10" height="7"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Admin</button>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
@@ -1264,10 +1272,36 @@ function onRoute() {
     route.project = null; show("home");
     document.title = "FPH Assets & Artwork — Work Report by Alvin Jampazar";
     const target = h && document.getElementById(h);
-    if (target) target.scrollIntoView(); else if (was) window.scrollTo(0, 0);
+    if (target) {
+      target.scrollIntoView({ behavior: was ? "auto" : "smooth", block: "start" });
+      const sec = target.closest("section") || (target.id === "top" ? document.querySelector(".hero") : null);
+      if (sec) { sec.classList.remove("arrive"); void sec.offsetWidth; sec.classList.add("arrive"); }
+    } else if (was) window.scrollTo(0, 0);
   }
 }
 window.addEventListener("hashchange", onRoute);
+
+/* ---------- active menu item: follows the section on screen ---------- */
+function setActiveNav(id) {
+  document.querySelectorAll("#menu a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+}
+function updateActiveNav() {
+  if (!$("#admin").hidden) return setActiveNav("");
+  if (!$("#page").hidden) return setActiveNav("projects");
+  const ids = ["overview", "projects", "timeline"], line = window.innerHeight * 0.35;
+  let cur = "overview"; // the top of the page counts as Overview
+  for (const id of ids) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) cur = id; }
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = "timeline";
+  setActiveNav(cur);
+}
+window.addEventListener("scroll", updateActiveNav, { passive: true });
+window.addEventListener("hashchange", () => setTimeout(updateActiveNav, 50));
+$("#menu").addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  setActiveNav(a.getAttribute("href").slice(1));
+  if (location.hash === a.getAttribute("href")) { e.preventDefault(); onRoute(); } // re-click still scrolls + highlights
+});
+setTimeout(updateActiveNav, 0);
 $("#burger").addEventListener("click", () => { const o = $("#menu").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); });
 $("#menu").addEventListener("click", e => { if (e.target.tagName === "A") $("#menu").classList.remove("open"); });
 
