@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Portfolio — Fourth Pacific Holdings | Alvin Jampazar</title>
+<meta name="claude:search" content="A dark, corporate-style work portfolio of seven brand workstreams for Fourth Pacific Holdings. Each project has its own view-only page with PDF, Video, Links and Images tabs and a full-screen image viewer; a password-protected admin panel in the navbar is where content is uploaded and deleted. Features a highlighted start date of Monday, 16 November 2026 and a milestone timeline. Also known as a client portfolio or project showcase.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Work delivered by Alvin Jampazar for Mr. Kurt Riegnier Ilao, CEO of Fourth Pacific Holdings, since Monday, 16 November 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0d0f; --bg-alt: #111215; --panel: #15161a;
+    --line: #24262c; --line-2: #33363e;
+    --text: #f2f2f0; --text-2: #b4b6bc; --text-3: #7c7f88;
+    --gold: #c9a86a; --gold-bg: rgba(201,168,106,.08); --gold-line: rgba(201,168,106,.35);
+    --red: #d98880;
+    --c-fph: #c9a86a; --c-nexotv: #8fa8e0; --c-purely: #8cc9cf; --c-nexo: #ad9ad9;
+    --c-idevant: #94c4a3; --c-meta: #7fa9d9; --c-vlog: #d9a399;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 15px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button, input { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  .wrap { width: min(1200px, 100% - 64px); margin-inline: auto; }
+  .label { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); }
+  .label.gold { color: var(--gold); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border: 1px solid var(--line-2); background: none; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text); transition: border-color .2s, color .2s, background .2s; white-space: nowrap; }
+  .btn:hover { border-color: var(--gold); color: var(--gold); }
+  .btn.gold { background: var(--gold); border-color: var(--gold); color: #17130b; }
+  .btn.gold:hover { background: #d8b97c; color: #17130b; }
+  .btn.sm { padding: 7px 12px; font-size: 12px; }
+  .btn.danger:hover { border-color: var(--red); color: var(--red); }
+  .btn:disabled { opacity: .5; cursor: wait; }
+
+  /* top bar */
+  .bar { position: sticky; top: 0; z-index: 30; background: rgba(12,13,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .bar .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .mark { display: flex; align-items: center; gap: 14px; }
+  .mark .sq { width: 30px; height: 30px; border: 1px solid var(--gold); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--gold); }
+  .mark .t1 { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .mark .t2 { font-size: 12px; color: var(--text-3); }
+  .menu { display: flex; gap: 32px; }
+  .menu a { font-size: 13px; color: var(--text-2); font-weight: 500; position: relative; padding: 22px 0; }
+  .menu a:hover { color: var(--text); }
+  .menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform .25s; }
+  .menu a:hover::after { transform: scaleX(1); }
+  .burger { display: none; width: 40px; height: 40px; border: 1px solid var(--line-2); background: none; cursor: pointer; }
+  .burger span { display: block; width: 16px; height: 1px; background: var(--text); margin: 4px auto; }
+
+  /* hero */
+  .hero { padding: 96px 0 0; border-bottom: 1px solid var(--line); }
+  .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 64px; align-items: end; padding-bottom: 72px; }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 68px); font-weight: 600; line-height: 1.05; letter-spacing: -.035em; margin: 20px 0 24px; }
+  .hero h1 span { color: var(--text-3); font-weight: 300; }
+  .hero p { color: var(--text-2); font-size: 17px; max-width: 520px; margin: 0; }
+  .prepared { border-left: 1px solid var(--line-2); padding-left: 32px; }
+  .prepared dl { margin: 0; display: grid; gap: 22px; }
+  .prepared dt { margin-bottom: 4px; }
+  .prepared dd { margin: 0; font-size: 16px; font-weight: 500; }
+  .prepared dd small { display: block; font-size: 14px; color: var(--text-2); font-weight: 400; }
+  .start { border-top: 1px solid var(--gold-line); border-bottom: 1px solid var(--gold-line); background: var(--gold-bg); }
+  .start .wrap { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 40px; padding: 30px 0; }
+  .start .badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid var(--gold); color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  .start .badge i { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+  .start .date { font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; letter-spacing: -.02em; }
+  .start .date span { color: var(--gold); }
+  .start .sub { font-size: 14px; color: var(--text-2); margin-top: 2px; }
+  .kpi { text-align: right; padding-left: 40px; border-left: 1px solid var(--gold-line); }
+  .kpi b { display: block; font-size: 34px; font-weight: 600; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: 12px; color: var(--text-3); }
+
+  /* sections */
+  section { padding: 96px 0; border-bottom: 1px solid var(--line); }
+  .head { display: grid; grid-template-columns: 280px 1fr; gap: 64px; margin-bottom: 48px; }
+  .head h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; margin: 0 0 10px; }
+  .head p { color: var(--text-2); margin: 0; max-width: 560px; }
+  .head .num { font-size: 13px; color: var(--text-3); padding-top: 8px; border-top: 1px solid var(--line-2); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); }
+  .stat { padding: 28px 28px 26px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat b { display: block; font-size: 36px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; margin-top: 10px; font-variant-numeric: tabular-nums; }
+
+  .tabs { display: flex; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+  .tab { background: none; border: 0; padding: 14px 20px; font-size: 13px; font-weight: 500; color: var(--text-3); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+  .tab:hover { color: var(--text); }
+  .tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--gold); }
+  .tab sup { font-size: 10px; color: var(--text-3); margin-left: 4px; }
+
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .row { border-bottom: 1px solid var(--line); }
+  .row a { display: grid; grid-template-columns: 56px 1.4fr 1fr 1.6fr 150px 28px; align-items: center; gap: 24px; padding: 26px 8px; transition: background .2s; }
+  .row a:hover { background: var(--bg-alt); }
+  .row .idx { font-size: 13px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .row .name { display: flex; align-items: center; gap: 14px; font-size: 19px; font-weight: 600; letter-spacing: -.015em; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; display: inline-block; }
+  .row .cat { font-size: 13px; color: var(--text-2); }
+  .row .desc { font-size: 14px; color: var(--text-3); }
+  .row .count { font-size: 12px; color: var(--text-3); text-align: right; font-variant-numeric: tabular-nums; }
+  .row .go { font-size: 18px; color: var(--text-3); transition: transform .25s, color .25s; }
+  .row a:hover .go { transform: translateX(4px); color: var(--gold); }
+  .row.hide { display: none; }
+  .thead { display: grid; grid-template-columns: 56px 1.4fr 1fr 1.6fr 150px 28px; gap: 24px; padding: 14px 8px; border-bottom: 1px solid var(--line-2); }
+  .thead span:nth-child(5) { text-align: right; }
+
+  .tl { border-top: 1px solid var(--line); }
+  .tl-row { display: grid; grid-template-columns: 220px 24px 1fr; gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .tl-date { font-size: 14px; color: var(--text-2); }
+  .tl-mark { width: 9px; height: 9px; border: 1px solid var(--text-3); border-radius: 50%; margin-top: 7px; }
+  .tl-title { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+  .tl-text { color: var(--text-2); font-size: 14px; margin: 0; }
+  .tl-row.key { background: var(--gold-bg); border-left: 2px solid var(--gold); padding-left: 22px; margin-left: -24px; }
+  .tl-row.key .tl-date { color: var(--gold); font-weight: 600; }
+  .tl-row.key .tl-mark { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 4px var(--gold-bg); }
+  .tag { display: inline-block; margin-left: 10px; font-size: 10px; font-weight: 700; letter-spacing: .14em; color: var(--gold); border: 1px solid var(--gold-line); padding: 2px 7px; vertical-align: middle; }
+
+  footer { padding: 40px 0 48px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 13px; color: var(--text-3); }
+  footer strong { color: var(--text-2); font-weight: 500; }
+
+  /* ---------- PROJECT PAGE ---------- */
+  .pj-top { border-bottom: 1px solid var(--line); }
+  .crumbs { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; font-size: 13px; color: var(--text-3); }
+  .crumbs a:hover { color: var(--gold); }
+  .crumbs .pn { display: flex; gap: 8px; }
+  .pj-hero { padding: 56px 0 48px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+  .pj-hero h1 { font-size: clamp(34px, 5vw, 60px); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; margin: 14px 0 14px; display: flex; align-items: center; gap: 18px; }
+  .pj-hero h1 .dot { width: 14px; height: 14px; }
+  .pj-hero p { color: var(--text-2); font-size: 17px; margin: 0; max-width: 620px; }
+  .pj-sum { display: grid; grid-template-columns: repeat(4, auto); border: 1px solid var(--line); }
+  .pj-sum div { padding: 14px 20px; border-right: 1px solid var(--line); text-align: center; }
+  .pj-sum div:last-child { border-right: 0; }
+  .pj-sum b { display: block; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pj-sum span { font-size: 11px; color: var(--text-3); letter-spacing: .1em; text-transform: uppercase; }
+
+  .ktabs { position: sticky; top: 64px; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .ktabs .wrap { display: flex; }
+  .ktab { background: none; border: 0; cursor: pointer; padding: 18px 26px 16px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); border-bottom: 2px solid transparent; margin-bottom: -1px; display: flex; align-items: center; gap: 10px; }
+  .ktab:hover { color: var(--text); }
+  .ktab .ct { font-size: 11px; padding: 1px 7px; border: 1px solid var(--line-2); color: var(--text-3); letter-spacing: 0; }
+  .ktab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--gold); }
+  .ktab[aria-selected="true"] .ct { border-color: var(--gold-line); color: var(--gold); }
+
+  .pj-body { padding: 40px 0 96px; min-height: 50vh; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+  .toolbar h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin: 0; }
+  .toolbar h2 small { font-size: 13px; color: var(--text-3); font-weight: 400; margin-left: 8px; }
+  .status { font-size: 13px; color: var(--text-2); min-height: 20px; margin: -8px 0 16px; }
+  .status.err { color: var(--red); }
+
+  .linkform { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 10px; padding: 18px; border: 1px solid var(--line); background: var(--bg-alt); margin-bottom: 24px; }
+  .linkform input { background: var(--bg); border: 1px solid var(--line-2); padding: 10px 12px; font-size: 14px; }
+  .linkform input:focus { outline: none; border-color: var(--gold); }
+
+  .drop { border: 1px dashed var(--line-2); padding: 56px 20px; text-align: center; color: var(--text-3); font-size: 14px; }
+  .drop b { display: block; color: var(--text-2); font-size: 15px; margin-bottom: 4px; font-weight: 500; }
+  .drop.over { border-color: var(--gold); background: var(--gold-bg); color: var(--gold); }
+
+  .list { border-top: 1px solid var(--line); }
+  .item { display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .item .fi { width: 48px; height: 48px; border: 1px solid var(--line-2); display: grid; place-items: center; font-size: 10px; font-weight: 700; letter-spacing: .06em; color: var(--gold); }
+  .item .fn { font-size: 15px; font-weight: 500; word-break: break-word; }
+  .item .fm { font-size: 12px; color: var(--text-3); word-break: break-all; }
+  .item .acts { display: flex; gap: 8px; }
+
+  .vgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .vcard video { width: 100%; aspect-ratio: 16/9; display: block; background: #000; border: 1px solid var(--line); }
+  .vcard .meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 10px; }
+  .vcard .fn { font-size: 14px; font-weight: 500; }
+
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .gcell { position: relative; }
+  .thumb { width: 100%; aspect-ratio: 1; padding: 0; border: 1px solid var(--line); background: var(--bg-alt); cursor: zoom-in; overflow: hidden; display: block; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+  .thumb:hover img { transform: scale(1.04); }
+  .gcell .del { position: absolute; top: 8px; right: 8px; background: rgba(12,13,15,.85); }
+  .gcell .cap { font-size: 12px; color: var(--text-3); padding-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* image viewer */
+  .lb { position: fixed; inset: 0; z-index: 80; background: rgba(5,5,7,.95); display: none; grid-template-rows: auto 1fr auto; }
+  .lb.open { display: grid; }
+  .lb-top { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; color: var(--text-2); font-size: 13px; }
+  .lb-stage { display: grid; place-items: center; padding: 0 72px; min-height: 0; }
+  .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .lb-cap { text-align: center; padding: 14px 20px 22px; font-size: 14px; color: var(--text-2); }
+  .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border: 1px solid var(--line-2); background: rgba(0,0,0,.4); color: var(--text); font-size: 18px; cursor: pointer; }
+  .lb-nav:hover { border-color: var(--gold); color: var(--gold); }
+  .lb-prev { left: 14px; } .lb-next { right: 14px; }
+  .x { width: 38px; height: 38px; border: 1px solid var(--line-2); background: none; cursor: pointer; font-size: 18px; color: var(--text-2); }
+  .x:hover { color: var(--text); border-color: var(--text-3); }
+
+  :focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+
+  @media (max-width: 1000px) {
+    .hero-grid, .pj-hero { grid-template-columns: 1fr; gap: 32px; }
+    .prepared { border-left: 0; border-top: 1px solid var(--line-2); padding: 28px 0 0; }
+    .head { grid-template-columns: 1fr; gap: 16px; }
+    .row a, .thead { grid-template-columns: 40px 1.3fr 1fr 110px 24px; }
+    .row .desc, .thead span:nth-child(4) { display: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .gallery { grid-template-columns: repeat(3, 1fr); }
+    .pj-sum { justify-self: start; }
+  }
+  @media (max-width: 720px) {
+    .wrap { width: calc(100% - 40px); }
+    .menu { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 20px; }
+    .menu.open { display: flex; }
+    .menu a { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .menu a:last-child { border-bottom: 0; }
+    .burger { display: block; }
+    .mark .t2 { display: none; }
+    .hero { padding-top: 56px; }
+    .hero-grid { padding-bottom: 48px; }
+    .start .wrap { grid-template-columns: 1fr; gap: 14px; padding: 26px 0; }
+    .kpi { text-align: left; border-left: 0; border-top: 1px solid var(--gold-line); padding: 14px 0 0; }
+    section { padding: 64px 0; }
+    .thead { display: none; }
+    .row a { grid-template-columns: 1fr 24px; gap: 6px 12px; padding: 20px 4px; }
+    .row .idx, .row .count { display: none; }
+    .row .cat { grid-column: 1; grid-row: 2; padding-left: 22px; }
+    .row .go { grid-column: 2; grid-row: 1 / span 2; }
+    .tl-row { grid-template-columns: 1fr; gap: 6px; }
+    .tl-mark { display: none; }
+    .tl-row.key { margin-left: -20px; padding-left: 18px; }
+    .stat { padding: 20px; } .stat b { font-size: 28px; }
+    .pj-hero { padding: 36px 0 32px; }
+    .pj-sum { grid-template-columns: repeat(4, 1fr); width: 100%; }
+    .pj-sum div { padding: 10px 6px; }
+    .ktabs .wrap { width: 100%; }
+    .ktab { flex: 1; justify-content: center; padding: 14px 4px; font-size: 11px; gap: 6px; flex-direction: column; }
+    .crumbs .pn .btn span { display: none; }
+    .linkform { grid-template-columns: 1fr; }
+    .vgrid { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .item { grid-template-columns: 40px 1fr; }
+    .item .fi { width: 40px; height: 40px; }
+    .item .acts { grid-column: 2; }
+    .lb-stage { padding: 0 12px; }
+    .lb-nav { top: auto; bottom: 16px; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  /* ---------- PROJECT CARDS (home) ---------- */
+  .pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+  .pcard { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--panel); transition: transform .3s, border-color .3s, box-shadow .3s; }
+  .pcard:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 18px 40px -24px rgba(0,0,0,.8); }
+  .pcard.hide { display: none; }
+  .pcover { position: relative; aspect-ratio: 16 / 10; overflow: hidden; display: grid; place-items: center;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--c) 22%, #121317), #0f1013 70%); border-bottom: 1px solid var(--line); }
+  .pcover::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 32px 32px; opacity: .35; pointer-events: none; }
+  .pcover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; z-index: 1; }
+  .pcard:hover .pcover img { transform: scale(1.04); }
+  .mono { position: relative; z-index: 1; font-size: 46px; font-weight: 700; letter-spacing: .04em; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); padding: 14px 22px; background: rgba(12,13,15,.45); }
+  .pidx { position: absolute; top: 14px; left: 16px; z-index: 2; font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; background: rgba(12,13,15,.7); padding: 3px 8px; }
+  .pbody { padding: 22px 22px 20px; display: flex; flex-direction: column; flex: 1; }
+  .pcat { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); }
+  .pbody h3 { font-size: 21px; font-weight: 600; letter-spacing: -.02em; margin: 10px 0 6px; }
+  .pbody p { font-size: 14px; color: var(--text-2); margin: 0 0 18px; }
+  .pcounts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: auto; }
+  .pcounts span { padding: 10px 0; text-align: center; font-size: 11px; color: var(--text-3); border-right: 1px solid var(--line); }
+  .pcounts span:last-child { border-right: 0; }
+  .pcounts b { display: block; font-size: 16px; color: var(--text); font-weight: 600; }
+  .popen { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+  .popen i { font-style: normal; transition: transform .25s; }
+  .pcard:hover .popen { color: var(--gold); }
+  .pcard:hover .popen i { transform: translateX(4px); }
+  @media (max-width: 1000px) { .pgrid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .pgrid { grid-template-columns: 1fr; } }
+
+  /* ---------- LOGO TILES ---------- */
+  .logo { display: inline-grid; place-items: center; flex: none; background: none; border: 0; }
+  .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .logo b { color: var(--c, var(--gold)); font-weight: 700; letter-spacing: .04em; }
+  .logo.lg { position: relative; z-index: 1; width: 128px; height: 128px; transition: transform .4s; }
+  .logo.lg::before { content: ""; position: absolute; inset: -38%; z-index: -1; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.16), color-mix(in srgb, var(--c) 14%, transparent) 45%, transparent 70%); pointer-events: none; }
+  .logo.lg img { filter: drop-shadow(0 14px 24px rgba(0,0,0,.55)); }
+  .logo.lg b { font-size: 34px; }
+  .pcard:hover .logo.lg { transform: scale(1.06); }
+  .logo.md { width: 64px; height: 64px; }
+  .logo.md img { filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
+  .logo.md b { font-size: 18px; }
+  .logo.sm { width: 38px; height: 38px; }
+  .logo.sm b { font-size: 12px; }
+  .logo.xs { width: 24px; height: 24px; }
+  .logo.xs b { font-size: 8px; }
+  @media (max-width: 720px) { .logo.md { width: 48px; height: 48px; } .logo.lg { width: 108px; height: 108px; } }
+
+  /* ---------- ADMIN: accounts ---------- */
+  /* Credentials tab: gold pill with a soft breathing glow */
+  .ktab.acct-tab {
+    margin: 9px 0 9px auto; align-self: center; padding: 10px 18px !important;
+    border: 1px solid var(--gold-line) !important; border-radius: 999px; margin-bottom: 9px;
+    color: var(--gold) !important; background: linear-gradient(180deg, rgba(201,168,106,.14), rgba(201,168,106,.05));
+    box-shadow: 0 0 0 0 rgba(201,168,106,.35), 0 0 18px -4px rgba(201,168,106,.45);
+    animation: credGlow 2.8s ease-in-out infinite; transition: background .25s, border-color .25s, transform .25s;
+  }
+  .ktab.acct-tab:hover { border-color: var(--gold) !important; background: rgba(201,168,106,.2); transform: translateY(-1px); }
+  .ktab.acct-tab[aria-selected="true"] { background: var(--gold); color: #17130b !important; border-color: var(--gold) !important; animation: none; box-shadow: 0 0 24px -2px rgba(201,168,106,.6); }
+  .ktab.acct-tab[aria-selected="true"] .ct { color: #17130b; border-color: rgba(23,19,11,.35); }
+  @keyframes credGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,106,.0), 0 0 14px -4px rgba(201,168,106,.35); }
+    50%      { box-shadow: 0 0 0 4px rgba(201,168,106,.12), 0 0 26px 0 rgba(201,168,106,.55); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ktab.acct-tab { animation: none; } }
+  @media (max-width: 720px) {
+    .ktabs .wrap { flex-wrap: wrap; }
+    .ktabs .ktab:not(.acct-tab) { flex: 1 1 22%; }
+    .ktab.acct-tab { flex: 1 1 100%; margin: 4px 12px 12px !important; flex-direction: row !important; justify-content: center; font-size: 12px !important; }
+    .ad-tabs { flex-wrap: wrap; }
+  }
+  .acctform { border: 1px solid var(--line-2); background: var(--bg-alt); margin-bottom: 28px; }
+  .af-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .af-head b { font-size: 14px; } .af-head span { font-size: 12px; color: var(--text-3); }
+  .af-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 16px; padding: 18px; }
+  .af-grid label { display: grid; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); }
+  .af-grid label.wide { grid-column: 1 / -1; }
+  .af-grid input, .af-grid select { background: var(--bg); border: 1px solid var(--line-2); padding: 10px 12px; font-size: 14px; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--text); }
+  .af-grid input:focus, .af-grid select:focus { outline: none; border-color: var(--gold); }
+  .af-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 18px 18px; flex-wrap: wrap; }
+  .chk { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+  .chk input { accent-color: var(--gold); width: 16px; height: 16px; }
+  .accts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .acct { border: 1px solid var(--line); background: var(--panel); }
+  .acct-top { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .acct-plat { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+  .acct-handle { font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .acct-top .btn { margin-left: auto; }
+  .acct-grid { display: grid; grid-template-columns: 120px 1fr; margin: 0; padding: 6px 16px 12px; font-size: 13px; }
+  .acct-grid dt { color: var(--text-3); padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .acct-grid dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; word-break: break-all; }
+  .acct-grid dt:last-of-type, .acct-grid dd:last-of-type { border-bottom: 0; }
+  .acct-grid a { color: var(--gold); }
+  .mono-t { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 13px; }
+  .mini { background: none; border: 1px solid var(--line-2); color: var(--text-2); font-size: 11px; font-weight: 600; padding: 3px 8px; cursor: pointer; }
+  .mini:hover { border-color: var(--gold); color: var(--gold); }
+  @media (max-width: 900px) { .accts, .af-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- ADMIN: ready-to-save list ---------- */
+  .pending { border: 1px solid var(--gold-line); background: var(--gold-bg); margin-bottom: 24px; }
+  .pend-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--gold-line); flex-wrap: wrap; }
+  .pend-head b { color: var(--gold); font-size: 14px; }
+  .pend-head span { color: var(--text-2); font-size: 13px; }
+  .pend-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+  .pend-row img, .pend-row .fi { width: 52px; height: 52px; object-fit: cover; border: 1px solid var(--line-2); display: grid; place-items: center; font-size: 10px; font-weight: 700; color: var(--gold); background: var(--bg); }
+  .pend-row input { width: 100%; background: var(--bg); border: 1px solid var(--line-2); padding: 8px 10px; font-size: 14px; }
+  .pend-row input:focus { outline: none; border-color: var(--gold); }
+  .pend-row .fm { font-size: 12px; color: var(--text-3); margin-top: 4px; word-break: break-all; }
+  .pend-row .err { color: var(--red); font-size: 12px; margin-top: 4px; }
+  .pend-acts { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 18px; }
+  .unsaved { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-left: 6px; }
+
+  /* ---------- ADMIN ---------- */
+  .nav-right { display: flex; align-items: center; gap: 28px; }
+  .admin-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--gold-line); background: none; color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+  .admin-btn:hover { background: var(--gold-bg); border-color: var(--gold); }
+  .admin-btn svg { width: 13px; height: 13px; }
+
+  .gate { position: fixed; inset: 0; z-index: 90; background: rgba(5,6,8,.8); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 20px; }
+  .gate-box { width: min(400px, 100%); background: var(--panel); border: 1px solid var(--line-2); padding: 36px 32px 30px; }
+  .gate-box .lock { width: 44px; height: 44px; border: 1px solid var(--gold); display: grid; place-items: center; color: var(--gold); margin-bottom: 20px; }
+  .gate-box h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin: 6px 0 6px; }
+  .gate-box p { color: var(--text-2); font-size: 14px; margin: 0 0 22px; }
+  .gate-box input { width: 100%; background: var(--bg); border: 1px solid var(--line-2); padding: 12px 14px; font-size: 15px; letter-spacing: .1em; }
+  .gate-box input:focus { outline: none; border-color: var(--gold); }
+  .gate-box .err { color: var(--red); font-size: 13px; min-height: 20px; margin: 8px 0 6px; }
+  .gate-box .row2 { display: flex; gap: 10px; }
+  .gate-box .row2 .btn { flex: 1; justify-content: center; }
+  .linkbtn { background: none; border: 0; padding: 0; margin-top: 16px; color: var(--gold); font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .linkbtn:hover { color: #d8b97c; }
+  .toolbar small .linkbtn { margin: 0 0 0 4px; font-size: 13px; }
+  .hint { font-size: 12px; color: var(--text-3); margin-top: 8px; }
+  .gate-box .lock { font-size: 18px; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .gate-box.shake { animation: shake .3s; }
+
+  .ad-head { border-bottom: 1px solid var(--line); background: var(--bg-alt); }
+  .ad-head .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 32px 0; flex-wrap: wrap; }
+  .ad-head h1 { font-size: 30px; font-weight: 600; letter-spacing: -.03em; margin: 6px 0 0; }
+  .ad-head .acts { display: flex; gap: 10px; }
+  .ad-note { margin-top: 24px; padding: 14px 18px; border: 1px solid var(--line-2); border-left: 2px solid var(--red); color: var(--text-2); font-size: 14px; }
+  .ad-grid { display: grid; grid-template-columns: 280px 1fr; gap: 40px; padding: 40px 0 96px; }
+  .ad-side { border: 1px solid var(--line); align-self: start; position: sticky; top: 88px; }
+  .ad-side .label { display: block; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .ad-proj { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 14px 18px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; color: var(--text-2); }
+  .ad-proj:last-child { border-bottom: 0; }
+  .ad-proj:hover { background: var(--bg-alt); color: var(--text); }
+  .ad-proj[aria-current="true"] { background: var(--gold-bg); color: var(--text); box-shadow: inset 2px 0 0 var(--gold); }
+  .ad-proj .n { margin-left: auto; font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .ad-main h2 { font-size: 26px; font-weight: 600; letter-spacing: -.03em; margin: 0 0 4px; display: flex; align-items: center; gap: 12px; }
+  .ad-main .sub { color: var(--text-3); font-size: 13px; margin-bottom: 24px; }
+  .ad-tabs { display: flex; border-bottom: 1px solid var(--line); margin-bottom: 24px; overflow-x: auto; }
+  .ad-tabs .ktab { padding: 14px 20px 12px; }
+
+  @media (max-width: 900px) {
+    .ad-grid { grid-template-columns: 1fr; gap: 24px; }
+    .ad-side { position: static; display: flex; overflow-x: auto; scrollbar-width: none; }
+    .ad-side::-webkit-scrollbar, .ad-tabs::-webkit-scrollbar { display: none; }
+    .ad-tabs { scrollbar-width: none; }
+    .ad-side .label { display: none; }
+    .ad-proj { border-bottom: 0; border-right: 1px solid var(--line); white-space: nowrap; width: auto; }
+    .ad-proj[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--gold); }
+  }
+  @media (max-width: 720px) {
+    .nav-right { gap: 10px; }
+    .admin-btn { padding: 8px 10px; }
+    .ad-tabs .ktab { flex: 1; padding: 12px 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">
+      <span class="sq">AJ</span>
+      <span><span class="t1">Alvin Jampazar</span><br><span class="t2">Work Portfolio · FPH</span></span>
+    </a>
+    <div class="nav-right">
+      <nav class="menu" id="menu">
+        <a href="#overview">Overview</a>
+        <a href="#projects">Projects</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="admin-btn" id="adminBtn" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="10" height="7"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Admin</button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<div id="home">
+  <main id="top">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="label gold">Fourth Pacific Holdings · Work Portfolio</span>
+          <h1>Projects delivered for the FPH group <span>and its brands.</span></h1>
+          <p>A complete record of the websites, social media, advertising, video and brand work I have produced for Mr. Kurt Riegnier Ilao and the companies under Fourth Pacific Holdings.</p>
+        </div>
+        <div class="prepared">
+          <dl>
+            <div><dt class="label">Prepared for</dt><dd>Mr. Kurt Riegnier Ilao<small>Chief Executive Officer, Fourth Pacific Holdings (FPH)</small></dd></div>
+            <div><dt class="label">Prepared by</dt><dd>Alvin Jampazar<small>Marketing Manager</small></dd></div>
+            <div><dt class="label">Scope</dt><dd><span id="scopeCount">7</span> brands &amp; workstreams</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="start" aria-label="Start date">
+        <div class="wrap">
+          <span class="badge"><i></i> Day One</span>
+          <div>
+            <div class="date"><span>Monday,</span> 16 November 2026</div>
+            <div class="sub">My first day working with Mr. Kurt Riegnier Ilao at Fourth Pacific Holdings.</div>
+          </div>
+          <div class="kpi"><b id="days">0</b><span>Days working together</span></div>
+          <div class="kpi"><b id="weeks">0</b><span>Weeks</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="overview">
+      <div class="wrap">
+        <div class="head">
+          <div class="num">01 — Overview</div>
+          <div><h2>Scope of work</h2><p>Seven workstreams across corporate, media, consumer, technology, paid advertising and personal brand.</p></div>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="head">
+          <div class="num">02 — Projects</div>
+          <div><h2>Workstreams</h2><p>Open a project to see its PDFs, videos, links and images.</p></div>
+        </div>
+        <div class="tabs" id="tabs" role="tablist" aria-label="Filter by category"></div>
+        <div class="pgrid" id="cards"></div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="wrap">
+        <div class="head">
+          <div class="num">03 — Timeline</div>
+          <div><h2>Key milestones</h2><p>Progress since the start of the engagement.</p></div>
+        </div>
+        <div class="tl" id="tl"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= PROJECT PAGE ================= -->
+<div id="page" hidden>
+  <div class="pj-top">
+    <div class="wrap">
+      <div class="crumbs">
+        <a href="#projects">← All projects</a>
+        <div class="pn">
+          <a class="btn sm" id="pPrev" href="#">← <span>Previous</span></a>
+          <a class="btn sm" id="pNext" href="#"><span>Next</span> →</a>
+        </div>
+      </div>
+      <div class="pj-hero">
+        <div>
+          <span class="label gold" id="pCat"></span>
+          <h1 id="pTitle"></h1>
+          <p id="pDesc"></p>
+        </div>
+        <div class="pj-sum" id="pSum"></div>
+      </div>
+    </div>
+  </div>
+  <nav class="ktabs" aria-label="Project content">
+    <div class="wrap" id="kTabs" role="tablist"></div>
+  </nav>
+  <div class="wrap pj-body">
+    <div class="toolbar"><h2 id="kTitle"></h2></div>
+    <div id="kContent"></div>
+  </div>
+</div>
+
+<!-- ================= ADMIN PANEL ================= -->
+<div id="admin" hidden>
+  <div class="ad-head">
+    <div class="wrap">
+      <div>
+        <span class="label gold">Admin Panel</span>
+        <h1>Manage project content</h1>
+      </div>
+      <div class="acts">
+        <a class="btn" href="#projects">View site</a>
+        <button class="btn danger" id="logoutBtn" type="button">Log out</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="ad-note" id="adNote" hidden></div>
+    <div class="ad-grid">
+      <aside class="ad-side" id="adSide"><span class="label">Projects</span></aside>
+      <div class="ad-main">
+        <h2 id="adTitle"></h2>
+        <div class="sub" id="adSub"></div>
+        <div class="ad-tabs" id="adTabs" role="tablist"></div>
+        <div class="toolbar">
+          <h2 id="adKTitle" style="font-size:20px"></h2>
+          <div id="adAdd"></div>
+        </div>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <form class="linkform" id="linkForm" hidden>
+          <input id="lLabel" placeholder="Name, e.g. Facebook page" required maxlength="120">
+          <input id="lUrl" placeholder="https://..." required type="url">
+          <button class="btn" type="submit">+ Add to list</button>
+        </form>
+        <form class="acctform" id="acctForm" autocomplete="off" hidden>
+          <div class="af-head"><b>Add an account</b><span>Saved privately. Only you and people with Editor access on claude.ai can see this.</span></div>
+          <div class="af-grid">
+            <label>Platform<select id="aPlat"></select></label>
+            <label>Handle / page name<input id="aHandle" placeholder="@fourthpacific" maxlength="120"></label>
+            <label>Login / email<input id="aLogin" placeholder="name@company.com" maxlength="200" autocomplete="off"></label>
+            <label>Password<input id="aPass" type="password" placeholder="••••••••" maxlength="200" autocomplete="new-password"></label>
+            <label class="wide">Profile / page URL<input id="aUrl" type="url" placeholder="https://facebook.com/..." maxlength="500"></label>
+            <label>Recovery email / 2FA note<input id="aRec" placeholder="e.g. 2FA on Kurt's phone" maxlength="200"></label>
+            <label>Notes<input id="aNotes" placeholder="Optional" maxlength="300"></label>
+          </div>
+          <div class="af-foot">
+            <label class="chk"><input type="checkbox" id="aPublic"> Also show the profile link on the public project page (never the login or password)</label>
+            <button class="btn gold" id="aSave" type="submit">Save account</button>
+          </div>
+        </form>
+        <div class="pending" id="adPending" hidden></div>
+        <div id="adContent"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- password screen -->
+<div class="gate" id="gate" hidden>
+  <!-- login -->
+  <form class="gate-box" id="gateForm" autocomplete="off">
+    <div class="lock"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="10" height="7"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></div>
+    <span class="label gold">Restricted</span>
+    <h2>Admin login</h2>
+    <p>Sign in to open the admin panel.</p>
+    <input id="gateUser" placeholder="Username" aria-label="Username" autocomplete="off" autocapitalize="none" spellcheck="false" style="margin-bottom:10px">
+    <input type="password" id="gatePw" placeholder="Password" aria-label="Password" autocomplete="off">
+    <div class="err" id="gateErr" role="alert"></div>
+    <div class="row2">
+      <button class="btn" type="button" id="gateCancel">Cancel</button>
+      <button class="btn gold" type="submit">Log in</button>
+    </div>
+    <button class="linkbtn" type="button" id="forgotBtn">Forgot password?</button>
+  </form>
+  <!-- reset -->
+  <form class="gate-box" id="resetForm" autocomplete="off" hidden>
+    <div class="lock">↺</div>
+    <span class="label gold">Password reset</span>
+    <h2>Reset admin login</h2>
+    <p id="resetIntro">Checking your account…</p>
+    <div id="resetFields" hidden>
+      <input id="rUser" placeholder="Username" aria-label="New username" autocomplete="off" autocapitalize="none" spellcheck="false" style="margin-bottom:10px">
+      <input type="password" id="rPw" placeholder="New password (8+ characters)" aria-label="New password" autocomplete="new-password" style="margin-bottom:10px">
+      <input type="password" id="rPw2" placeholder="Repeat new password" aria-label="Repeat new password" autocomplete="new-password">
+    </div>
+    <div class="err" id="resetErr" role="alert"></div>
+    <div class="row2">
+      <button class="btn" type="button" id="resetBack">Back to login</button>
+      <button class="btn gold" type="submit" id="resetSave" hidden>Save new login</button>
+    </div>
+  </form>
+</div>
+
+<!-- credentials unlock (project pages) -->
+<div class="gate" id="cgate" hidden>
+  <form class="gate-box" id="cgateForm" autocomplete="off">
+    <div class="lock"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="10" height="7"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></div>
+    <span class="label gold">Protected</span>
+    <h2>View credentials</h2>
+    <p>Enter the password to see the account logins.</p>
+    <input type="password" id="cgatePw" placeholder="Password" aria-label="Password" autocomplete="off">
+    <div class="hint">Hint: Fourth Pacific Holdings</div>
+    <div class="err" id="cgateErr" role="alert"></div>
+    <div class="row2">
+      <button class="btn" type="button" id="cgateCancel">Cancel</button>
+      <button class="btn gold" type="submit">Unlock</button>
+    </div>
+  </form>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <span>Prepared by <strong>Alvin Jampazar</strong> for <strong>Mr. Kurt Riegnier Ilao</strong>, CEO, Fourth Pacific Holdings</span>
+    <span>Engagement start: Monday, 16 November 2026</span>
+  </div>
+</footer>
+
+<input type="file" id="fileIn" multiple hidden>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-top"><span id="lbCount"></span><button class="x" id="lbClose" aria-label="Close image">×</button></div>
+  <div class="lb-stage"><img id="lbImg" alt=""></div>
+  <div class="lb-cap" id="lbCap"></div>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image">←</button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next image">→</button>
+</div>
+
+<script>
+const START = new Date(2026, 10, 16); // Monday, 16 November 2026
+
+const projects = [
+  { id: "fph",     mono: "FPH", logo: "logos/fph.webp", full: "Fourth Pacific Holdings", color: "var(--c-fph)",     category: "Corporate",      desc: "Corporate identity, online presence and communications for the parent company." },
+  { id: "nexotv",  mono: "NX",  logo: "logos/nexotv.png", full: "NexoTV",                  color: "var(--c-nexotv)",  category: "Media",          desc: "Media and broadcast brand: channel, content and digital platforms." },
+  { id: "purely",  mono: "PF",  logo: "logos/purely.webp", full: "Purely Freeze",           color: "var(--c-purely)",  category: "Consumer",       desc: "Website, social media and product marketing." },
+  { id: "nexo",    mono: "NS",  logo: "logos/nexo.webp", full: "Nexosphere",              color: "var(--c-nexo)",    category: "Technology",     desc: "Digital platform design, development and launch." },
+  { id: "idevant", mono: "ID",  logo: "logos/idevant.png", full: "Idevant",                 color: "var(--c-idevant)", category: "Technology",     desc: "Brand and digital presence." },
+  { id: "meta",    mono: "MA",  logo: "logos/meta.png", full: "Meta Ads",                color: "var(--c-meta)",    category: "Advertising",    desc: "Facebook and Instagram campaigns across the FPH brands." },
+  { id: "vlogs",   mono: "KV",  logo: "logos/vlogs.png", full: "Vlogs — Kurt Personal",   color: "var(--c-vlog)",    category: "Personal Brand", desc: "Mr. Kurt's personal vlog: production, editing and channel growth." },
+];
+const milestones = [
+  { date: START, title: "Engagement begins with Mr. Kurt Riegnier Ilao", text: "Joined Fourth Pacific Holdings and started work across the FPH brands.", key: true },
+];
+const KINDS = [
+  { key: "pdf",   name: "PDF",    plural: "PDFs",   ico: "PDF", accept: "application/pdf,.pdf" },
+  { key: "video", name: "Video",  plural: "Videos", ico: "▶",   accept: "video/*" },
+  { key: "link",  name: "Links",  plural: "Links",  ico: "↗",   accept: "" },
+  { key: "image", name: "Images", plural: "Images", ico: "▦",   accept: "image/*" },
+];
+const MAX = 32 * 1024 * 1024;
+const low = k => k.key === "pdf" ? "PDFs" : k.plural.toLowerCase();
+// Company logo in a light tile; falls back to initials if the image can't load.
+const logoTile = (p, size) => `<span class="logo ${size}" data-mono="${esc(p.mono)}"><img src="${esc(p.logo)}" alt="${esc(p.full)} logo"></span>`;
+document.addEventListener("error", e => {
+  const img = e.target;
+  if (img.tagName === "IMG" && img.parentElement && img.parentElement.classList.contains("logo")) {
+    const b = document.createElement("b"); b.textContent = img.parentElement.dataset.mono; img.replaceWith(b);
+  }
+}, true);
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad = n => String(n).padStart(2, "0");
+const fmtDate = d => d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const fmtSize = b => !b ? "" : b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+const safeUrl = u => (typeof u === "string" && (u.startsWith("https://") || u.startsWith("/_blob/"))) ? u : null;
+const host = u => { try { return new URL(u).host; } catch { return ""; } };
+
+/* ---------- state ---------- */
+let db = null, assets = null, items = [], loaded = false;
+let route = { project: null, kind: "pdf" };
+const itemsFor = (pid, kind) => items.filter(i => i.project === pid && (!kind || i.kind === kind));
+
+/* ---------- home ---------- */
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const days = Math.max(0, Math.round((today - START) / 864e5) + 1);
+$("#days").textContent = days;
+$("#weeks").textContent = Math.floor(days / 7);
+$("#scopeCount").textContent = projects.length;
+
+function renderHome() {
+  const n = k => items.filter(i => i.kind === k).length;
+  $("#stats").innerHTML = [
+    ["Brands & workstreams", projects.length],
+    ["PDFs & videos", n("pdf") + n("video")],
+    ["Links & images", n("link") + n("image")],
+    ["Days since start", days],
+  ].map(([l, v]) => `<div class="stat"><span class="label">${l}</span><b>${v}</b></div>`).join("");
+  const activeCat = (document.querySelector('.tab[aria-selected="true"]') || {}).dataset?.cat || "All";
+  $("#cards").innerHTML = projects.map((p, i) => {
+    const counts = KINDS.map(k => `<span><b>${itemsFor(p.id, k.key).length}</b> ${k.name}</span>`).join("");
+    return `<a class="pcard${activeCat !== "All" && p.category !== activeCat ? " hide" : ""}" href="#project-${p.id}" data-cat="${esc(p.category)}" style="--c:${p.color}">
+      <div class="pcover">${logoTile(p, "lg")}
+        <span class="pidx">${pad(i + 1)}</span></div>
+      <div class="pbody">
+        <span class="pcat"><span class="dot"></span>${esc(p.category)}</span>
+        <h3>${esc(p.full)}</h3>
+        <p>${esc(p.desc)}</p>
+        <div class="pcounts">${counts}</div>
+        <span class="popen">Open project <i>→</i></span>
+      </div></a>`;
+  }).join("");
+}
+
+const cats = ["All", ...new Set(projects.map(p => p.category))];
+$("#tabs").innerHTML = cats.map(c => {
+  const n = c === "All" ? projects.length : projects.filter(p => p.category === c).length;
+  return `<button class="tab" role="tab" data-cat="${esc(c)}" aria-selected="${c === "All"}">${esc(c)}<sup>${n}</sup></button>`;
+}).join("");
+$("#tabs").addEventListener("click", e => {
+  const t = e.target.closest(".tab"); if (!t) return;
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
+  document.querySelectorAll(".pcard").forEach(r => r.classList.toggle("hide", t.dataset.cat !== "All" && r.dataset.cat !== t.dataset.cat));
+});
+$("#tl").innerHTML = milestones.map(m => `
+  <div class="tl-row ${m.key ? "key" : ""}">
+    <div class="tl-date">${fmtDate(m.date)}</div><div class="tl-mark"></div>
+    <div><div class="tl-title">${esc(m.title)}${m.key ? '<span class="tag">START</span>' : ""}</div><p class="tl-text">${esc(m.text)}</p></div>
+  </div>`).join("");
+
+/* ---------- shared content renderer ---------- */
+function setStatus(msg, err) { const s = $("#status"); s.textContent = msg || ""; s.classList.toggle("err", !!err); }
+
+// Renders one kind of content for one project. admin=true adds Delete buttons.
+function contentHtml(pid, k, admin) {
+  const list = itemsFor(pid, k.key);
+  if (!loaded && db) return `<div class="drop">Loading…</div>`;
+  if (!list.length) {
+    if (admin && k.key !== "link") return `<div class="drop" id="drop"><b>No saved ${low(k)} yet</b>Click “Choose files” or drag files here (up to 32 MB each). You can review them before saving.</div>`;
+    if (admin) return `<div class="drop"><b>No saved links yet</b>Fill in the form above, click “Add to list”, then Save.</div>`;
+    return `<div class="drop"><b>No ${low(k)} added yet</b>${!db ? "Open this page on claude.ai to see the content." : "Content will appear here soon."}</div>`;
+  }
+  const del = it => admin ? `<button class="btn sm danger" data-del="${esc(it.id)}" type="button">Delete</button>` : "";
+  if (k.key === "image") return `<div class="gallery">${list.map((it, n) => {
+    const u = safeUrl(it.url); if (!u) return "";
+    return `<div class="gcell"><button class="thumb" type="button" data-img="${n}" aria-label="View ${esc(it.label)}"><img src="${esc(u)}" alt="${esc(it.label)}" loading="lazy"></button>
+      ${admin ? `<button class="btn sm danger del" data-del="${esc(it.id)}" type="button">Delete</button>` : ""}<div class="cap">${esc(it.label)}</div></div>`;
+  }).join("")}</div>`;
+  if (k.key === "video") return `<div class="vgrid">${list.map(it => {
+    const u = safeUrl(it.url); if (!u) return "";
+    return `<div class="vcard"><video src="${esc(u)}" controls preload="metadata" playsinline></video><div class="meta"><span class="fn">${esc(it.label)}</span>${del(it)}</div></div>`;
+  }).join("")}</div>`;
+  return `<div class="list">${list.map(it => {
+    const u = safeUrl(it.url); if (!u) return "";
+    const meta = k.key === "link" ? host(u) : fmtSize(it.size);
+    return `<div class="item"><span class="fi">${k.ico}</span>
+      <div><div class="fn">${esc(it.label)}</div><div class="fm">${esc(meta)}</div></div>
+      <div class="acts"><a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${k.key === "link" ? "Visit" : "Open"} ↗</a>${del(it)}</div></div>`;
+  }).join("")}</div>`;
+}
+const tabsHtml = (pid, current) => KINDS.map(x => `<button class="ktab" role="tab" type="button" data-k="${x.key}" aria-selected="${x.key === current}">${x.name}<span class="ct">${itemsFor(pid, x.key).length}</span></button>`).join("");
+
+/* ---------- project page (view only) ---------- */
+function renderProject() {
+  const i = projects.findIndex(p => p.id === route.project), p = projects[i];
+  document.title = `${p.full} — Work Portfolio | Alvin Jampazar`;
+  $("#page").style.setProperty("--c", p.color);
+  $("#pCat").textContent = `Project ${pad(i + 1)} / ${pad(projects.length)} · ${p.category}`;
+  $("#pTitle").innerHTML = `${logoTile(p, "md")}${esc(p.full)}`;
+  $("#pDesc").textContent = p.desc;
+  const prev = projects[(i - 1 + projects.length) % projects.length], next = projects[(i + 1) % projects.length];
+  $("#pPrev").href = `#project-${prev.id}`; $("#pPrev").title = prev.full;
+  $("#pNext").href = `#project-${next.id}`; $("#pNext").title = next.full;
+  renderProjectContent();
+}
+function renderProjectContent() {
+  const p = projects.find(x => x.id === route.project); if (!p) return;
+  $("#pSum").innerHTML = KINDS.map(x => `<div><b>${itemsFor(p.id, x.key).length}</b><span>${x.name}</span></div>`).join("");
+  const isAcct = route.kind === "acct" && credsOpen;
+  const k = KINDS.find(x => x.key === route.kind) || KINDS[0];
+  $("#kTabs").innerHTML = tabsHtml(p.id, isAcct ? "" : k.key) +
+    `<button class="ktab acct-tab" role="tab" type="button" data-k="acct" aria-selected="${isAcct}">🔒 Credentials${credsOpen ? `<span class="ct">${creds.filter(c => c.project === p.id).length}</span>` : ""}</button>`;
+  if (isAcct) {
+    const list = creds.filter(c => c.project === p.id);
+    $("#kTitle").innerHTML = `Credentials<small>${list.length} account${list.length === 1 ? "" : "s"} · <button class="linkbtn" type="button" id="lockCreds">Lock</button></small>`;
+    $("#kContent").innerHTML = acctsHtml(list, false);
+    return;
+  }
+  const n = itemsFor(p.id, k.key).length;
+  $("#kTitle").innerHTML = `${k.plural}<small>${n} item${n === 1 ? "" : "s"}</small>`;
+  $("#kContent").innerHTML = contentHtml(p.id, k, false);
+}
+$("#kTabs").addEventListener("click", e => {
+  const t = e.target.closest(".ktab"); if (!t) return;
+  if (t.dataset.k === "acct" && !credsOpen) { showCGate(); return; }
+  route.kind = t.dataset.k; if (route.kind === "acct") watchCreds(); renderProjectContent();
+});
+$("#page").addEventListener("click", e => {
+  if (e.target.closest("#lockCreds")) {
+    credsOpen = false; try { sessionStorage.removeItem("fph-creds"); } catch {}
+    if (!unlocked) forgetCreds(); shown.clear(); route.kind = "pdf"; renderProjectContent(); return;
+  }
+  credClick(e, renderProjectContent);
+});
+$("#page").addEventListener("click", e => { const th = e.target.closest(".thumb"); if (th) openImg(+th.dataset.img, route.project); });
+
+/* ---------- admin access ---------- */
+// Admin login. Default: username "alvin" (password stored only as a SHA-256 hash).
+// After a reset, the new login is kept in the database (config/admin), which only the site owner can change.
+const DEFAULT_ADMIN = { user: "alvin", hash: "980481581a170f65df575645c8934706c07e3b678d667394bbe550c3cfd41009" };
+const CRED_HASH = "2a424d3e0b26e3e4055d145940ea692620d80c6de16fe962d471d33b79a28588"; // password for viewing credentials
+let adminCfg = DEFAULT_ADMIN, userApi = null;
+let unlocked = false, credsOpen = false;
+try { unlocked = sessionStorage.getItem("fph-admin") === "1"; credsOpen = sessionStorage.getItem("fph-creds") === "1"; } catch {}
+async function hash(s) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+const shake = el => { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); };
+const gate = $("#gate");
+function showLogin() { $("#gateForm").hidden = false; $("#resetForm").hidden = true; }
+function showGate() { gate.hidden = false; showLogin(); $("#gateUser").value = ""; $("#gatePw").value = ""; $("#gateErr").textContent = ""; setTimeout(() => $("#gateUser").focus(), 30); }
+function hideGate() { gate.hidden = true; }
+$("#adminBtn").addEventListener("click", () => { if (unlocked) location.hash = "admin"; else showGate(); });
+$("#gateCancel").addEventListener("click", () => { hideGate(); if (location.hash === "#admin") location.hash = "top"; });
+gate.addEventListener("click", e => { if (e.target === gate) $("#gateCancel").click(); });
+$("#gateForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const u = $("#gateUser").value.trim().toLowerCase(), pw = $("#gatePw").value;
+  let ok = false;
+  try { ok = u === adminCfg.user && await hash(pw) === adminCfg.hash; } catch {}
+  if (ok) {
+    unlocked = true; try { sessionStorage.setItem("fph-admin", "1"); } catch {}
+    hideGate();
+    if (location.hash === "#admin") onRoute(); else location.hash = "admin";
+  } else {
+    $("#gateErr").textContent = "Incorrect username or password.";
+    shake($("#gateForm")); $("#gatePw").select();
+  }
+});
+$("#logoutBtn").addEventListener("click", () => { unlocked = false; forgetCreds(); try { sessionStorage.removeItem("fph-admin"); } catch {} location.hash = "top"; });
+
+/* forgot password: only the site owner (signed in to claude.ai) can set a new login */
+$("#forgotBtn").addEventListener("click", async () => {
+  $("#gateForm").hidden = true; $("#resetForm").hidden = false;
+  $("#resetErr").textContent = ""; $("#resetFields").hidden = true; $("#resetSave").hidden = true;
+  $("#resetIntro").textContent = "Checking your account…";
+  let owner = false;
+  try { owner = !!(userApi && db && await userApi.isOwner()); } catch {}
+  if (owner) {
+    $("#resetIntro").textContent = "You're signed in as the site owner, so you can set a new admin username and password.";
+    $("#resetFields").hidden = false; $("#resetSave").hidden = false;
+    $("#rUser").value = adminCfg.user; $("#rPw").value = ""; $("#rPw2").value = "";
+    setTimeout(() => $("#rPw").focus(), 30);
+  } else {
+    $("#resetIntro").textContent = "Only the site owner can reset the admin login. Open this page on claude.ai while signed in to the owner's account, then click “Forgot password?” again.";
+  }
+});
+$("#resetBack").addEventListener("click", () => { showLogin(); setTimeout(() => $("#gateUser").focus(), 30); });
+$("#resetForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const u = $("#rUser").value.trim().toLowerCase(), p1 = $("#rPw").value, p2 = $("#rPw2").value;
+  if (!/^[a-z0-9._-]{3,40}$/.test(u)) { $("#resetErr").textContent = "Username: 3–40 letters, numbers, dots, dashes or underscores."; return; }
+  if (p1.length < 8) { $("#resetErr").textContent = "Password must be at least 8 characters."; return; }
+  if (p1 !== p2) { $("#resetErr").textContent = "The two passwords don't match."; return; }
+  const b = $("#resetSave"); b.disabled = true;
+  try {
+    const cfg = { user: u, hash: await hash(p1), updatedAt: Date.now() };
+    await db.doc("config/admin").set(cfg);
+    adminCfg = cfg;
+    showLogin(); $("#gateUser").value = u; $("#gatePw").value = "";
+    $("#gateErr").textContent = "✓ New login saved. Log in with your new password.";
+    setTimeout(() => $("#gatePw").focus(), 30);
+  } catch (err) { $("#resetErr").textContent = "Could not save: " + (err && err.message || "error"); }
+  b.disabled = false;
+});
+
+/* credentials unlock for project pages (password: fph) */
+const cgate = $("#cgate");
+function showCGate() { cgate.hidden = false; $("#cgatePw").value = ""; $("#cgateErr").textContent = ""; setTimeout(() => $("#cgatePw").focus(), 30); }
+$("#cgateCancel").addEventListener("click", () => { cgate.hidden = true; });
+cgate.addEventListener("click", e => { if (e.target === cgate) cgate.hidden = true; });
+$("#cgateForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  let ok = false;
+  try { ok = await hash($("#cgatePw").value.trim().toLowerCase()) === CRED_HASH; } catch {}
+  if (ok) {
+    credsOpen = true; try { sessionStorage.setItem("fph-creds", "1"); } catch {}
+    cgate.hidden = true; route.kind = "acct"; watchCreds(); renderProjectContent();
+  } else { $("#cgateErr").textContent = "Incorrect password."; shake($("#cgateForm")); $("#cgatePw").select(); }
+});
+
+/* ---------- admin panel ---------- */
+const adm = { project: projects[0].id, kind: "pdf" };
+function renderAdmin() {
+  const p = projects.find(x => x.id === adm.project), k = KINDS.find(x => x.key === adm.kind);
+  const canWrite = !!(assets && db);
+  watchCreds();
+  const note = $("#adNote");
+  if (!db) { note.hidden = false; note.textContent = "Uploading works only when this page is opened on claude.ai while signed in."; }
+  else if (!assets) { note.hidden = false; note.textContent = "Your account can view but not upload. Only the site owner and people given Editor access on claude.ai can upload or delete."; }
+  else note.hidden = true;
+  $("#adSide").innerHTML = `<span class="label">Projects</span>` + projects.map(x =>
+    `<button class="ad-proj" type="button" data-p="${x.id}" aria-current="${x.id === p.id}" style="--c:${x.color}">${logoTile(x, "xs")}${esc(x.full)}<span class="n">${itemsFor(x.id).length}${pending.some(q => q.project === x.id) ? '<span class="unsaved" title="Unsaved items"></span>' : ""}</span></button>`).join("");
+  $("#adTitle").innerHTML = `${logoTile(p, "sm")}${esc(p.full)}`;
+  $("#adSub").textContent = KINDS.map(x => `${itemsFor(p.id, x.key).length} ${x.name}`).join(" · ");
+  const accts = creds.filter(c => c.project === p.id);
+  $("#adTabs").innerHTML = (k ? tabsHtml(p.id, k.key) : tabsHtml(p.id, "")) +
+    `<button class="ktab acct-tab" role="tab" type="button" data-k="acct" aria-selected="${adm.kind === "acct"}">🔒 Accounts<span class="ct">${accts.length}</span></button>`;
+  const isAcct = adm.kind === "acct";
+  $("#acctForm").hidden = !isAcct || !db;
+  if (isAcct) {
+    $("#adKTitle").innerHTML = `Accounts &amp; logins<small>${accts.length} saved · private, admin only</small>`;
+    $("#linkForm").hidden = true; $("#adAdd").innerHTML = "";
+    $("#adContent").innerHTML = acctsHtml(accts);
+    return;
+  }
+  const n = itemsFor(p.id, k.key).length;
+  $("#adKTitle").innerHTML = `${k.plural}<small>${n} item${n === 1 ? "" : "s"}</small>`;
+  $("#linkForm").hidden = !(canWrite && k.key === "link");
+  $("#adAdd").innerHTML = canWrite && k.key !== "link" ? `<button class="btn gold" id="addBtn" type="button">+ Choose ${low(k)}</button>` : "";
+  $("#adContent").innerHTML = contentHtml(p.id, k, canWrite);
+}
+
+/* ---------- ACCOUNTS (private: only the owner and Editors can read these on the server) ---------- */
+let creds = [], credsSub = null;
+const shown = new Set();
+const PLATFORMS = ["Facebook", "Instagram", "TikTok", "YouTube", "X (Twitter)", "LinkedIn", "Threads", "Email", "Website / Hosting", "Domain", "Meta Business Suite", "Google", "Other"];
+$("#aPlat").innerHTML = PLATFORMS.map(p => `<option>${esc(p)}</option>`).join("");
+function forgetCreds() { if (credsSub) { credsSub(); credsSub = null; } creds = []; shown.clear(); }
+function watchCreds() {
+  if (credsSub || !db || !(unlocked || credsOpen)) return;
+  credsSub = () => {};
+  const unsub = db.collection("creds").onSnapshot(snap => {
+    creds = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    if (!$("#admin").hidden) renderAdmin();
+    if (route.project) renderProjectContent();
+  }, () => {});
+  credsSub = unsub;
+}
+function acctsHtml(list, admin = true) {
+  if (!db) return `<div class="drop"><b>Accounts are available on claude.ai</b>Open this page on claude.ai while signed in.</div>`;
+  if (!list.length) return `<div class="drop"><b>No accounts saved for this company yet</b>${admin ? "Use the form above to add a social media account, email or website login." : "Accounts will appear here once they're added."}</div>`;
+  return `<div class="accts">${list.map(c => {
+    const u = safeUrl(c.url);
+    const vis = shown.has(c.id);
+    return `<div class="acct">
+      <div class="acct-top"><span class="acct-plat">${esc(c.platform || "Account")}</span>${c.handle ? `<span class="acct-handle">${esc(c.handle)}</span>` : ""}
+        ${admin ? `<button class="btn sm danger" type="button" data-cdel="${esc(c.id)}">Delete</button>` : ""}</div>
+      <dl class="acct-grid">
+        <dt>Login / email</dt><dd><span class="mono-t">${esc(c.login || "—")}</span>${c.login ? `<button class="mini" type="button" data-copy="login" data-id="${esc(c.id)}">Copy</button>` : ""}</dd>
+        <dt>Password</dt><dd><span class="mono-t">${c.password ? (vis ? esc(c.password) : "••••••••••") : "—"}</span>${c.password ? `<button class="mini" type="button" data-show="${esc(c.id)}">${vis ? "Hide" : "Show"}</button><button class="mini" type="button" data-copy="password" data-id="${esc(c.id)}">Copy</button>` : ""}</dd>
+        <dt>Profile / URL</dt><dd>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u) || u)} ↗</a>` : "—"}</dd>
+        ${c.recovery ? `<dt>Recovery / 2FA</dt><dd>${esc(c.recovery)}</dd>` : ""}
+        ${c.notes ? `<dt>Notes</dt><dd>${esc(c.notes)}</dd>` : ""}
+      </dl></div>`;
+  }).join("")}</div>`;
+}
+$("#acctForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!unlocked || !db) return;
+  const v = id => $(id).value.trim();
+  const url = v("#aUrl");
+  if (url && !url.startsWith("https://")) { setStatus("The profile URL must start with https://", true); return; }
+  if (!v("#aLogin") && !v("#aHandle") && !url) { setStatus("Add at least a login/email, a handle or a URL.", true); return; }
+  const b = $("#aSave"); b.disabled = true; b.textContent = "Saving…";
+  try {
+    const rec = { project: adm.project, platform: $("#aPlat").value, handle: v("#aHandle"), login: v("#aLogin"),
+      password: $("#aPass").value, url, recovery: v("#aRec"), notes: v("#aNotes"), createdAt: Date.now() };
+    const pub = !!(url && $("#aPublic").checked);
+    await db.collection("creds").add(rec);
+    if (pub) {
+      await db.collection("items").add({ project: adm.project, kind: "link", label: rec.platform + (rec.handle ? " · " + rec.handle : ""), url, createdAt: Date.now() });
+    }
+    e.target.reset();
+    setStatus(`✓ ${rec.platform} account saved.` + (pub ? " Its profile link is also shown on the public page." : ""));
+  } catch (err) { setStatus("Could not save: " + (err && err.message || "error"), true); }
+  b.disabled = false; b.textContent = "Save account";
+});
+// Show / Copy buttons on account cards (admin panel and project pages)
+async function credClick(e, rerender) {
+  const s = e.target.closest("[data-show]");
+  if (s) { shown.has(s.dataset.show) ? shown.delete(s.dataset.show) : shown.add(s.dataset.show); rerender(); return true; }
+  const c = e.target.closest("[data-copy]");
+  if (c) {
+    const rec = creds.find(x => x.id === c.dataset.id); if (!rec) return true;
+    try { await navigator.clipboard.writeText(rec[c.dataset.copy] || ""); c.textContent = "Copied"; }
+    catch { c.textContent = "Can't copy"; }
+    setTimeout(() => { if (c.isConnected) c.textContent = "Copy"; }, 1500);
+    return true;
+  }
+  return false;
+}
+$("#adContent").addEventListener("click", async e => {
+  if (await credClick(e, renderAdmin)) return;
+  const d = e.target.closest("[data-cdel]");
+  if (d) {
+    if (d.dataset.confirm !== "1") { d.dataset.confirm = "1"; d.textContent = "Confirm delete"; setTimeout(() => { if (d.isConnected) { d.dataset.confirm = ""; d.textContent = "Delete"; } }, 4000); return; }
+    try { await db.doc("creds/" + d.dataset.cdel).delete(); shown.delete(d.dataset.cdel); setStatus("Account deleted."); }
+    catch (err) { setStatus("Could not delete: " + (err && err.message || "error"), true); }
+  }
+});
+$("#adSide").addEventListener("click", e => { const b = e.target.closest(".ad-proj"); if (b) { adm.project = b.dataset.p; adm.kind = "pdf"; setStatus(""); renderAdmin(); renderPending(); } });
+$("#adTabs").addEventListener("click", e => { const t = e.target.closest(".ktab"); if (t) { adm.kind = t.dataset.k; setStatus(""); renderAdmin(); renderPending(); } });
+
+const fileIn = $("#fileIn");
+$("#admin").addEventListener("click", e => {
+  if (e.target.closest("#addBtn") || e.target.closest("#drop")) {
+    const k = KINDS.find(x => x.key === adm.kind);
+    fileIn.accept = k.accept; fileIn.value = ""; fileIn.click();
+  }
+  const del = e.target.closest("[data-del]");
+  if (del) {
+    if (del.dataset.confirm !== "1") { del.dataset.confirm = "1"; del.textContent = "Confirm delete"; setTimeout(() => { if (del.isConnected) { del.dataset.confirm = ""; del.textContent = "Delete"; } }, 4000); return; }
+    removeItem(del.dataset.del);
+    return;
+  }
+  const rm = e.target.closest("[data-rm]");
+  if (rm) { dropPending(p => String(p.t) === rm.dataset.rm); return; }
+  if (e.target.closest("#saveBtn")) { savePending(); return; }
+  if (e.target.closest("#discardBtn")) {
+    const b = e.target.closest("#discardBtn");
+    if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = "Confirm discard"; setTimeout(() => { if (b.isConnected) { b.dataset.confirm = ""; b.textContent = "Discard"; } }, 4000); return; }
+    dropPending(p => p.project === adm.project && p.kind === adm.kind); setStatus("Discarded unsaved items."); return;
+  }
+  const th = e.target.closest(".thumb"); if (th) openImg(+th.dataset.img, adm.project);
+});
+$("#adPending").addEventListener("input", e => {
+  const inp = e.target.closest(".pname"); if (!inp) return;
+  const p = pending.find(q => String(q.t) === inp.dataset.t); if (p) p.label = inp.value;
+});
+fileIn.addEventListener("change", () => stageFiles([...fileIn.files]));
+$("#admin").addEventListener("dragover", e => { const d = e.target.closest("#drop"); if (d) { e.preventDefault(); d.classList.add("over"); } });
+$("#admin").addEventListener("dragleave", e => { const d = e.target.closest("#drop"); if (d) d.classList.remove("over"); });
+$("#admin").addEventListener("drop", e => { const d = e.target.closest("#drop"); if (d) { e.preventDefault(); stageFiles([...e.dataTransfer.files]); } });
+
+function fits(kind, f) {
+  if (kind === "pdf") return f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+  if (kind === "video") return f.type.startsWith("video/");
+  if (kind === "image") return f.type.startsWith("image/");
+  return false;
+}
+/* ---- staging: chosen files / links wait here until Save ---- */
+let pending = [], pseq = 0, saving = false;
+function stageFiles(files) {
+  if (!files.length || !unlocked) return;
+  const kind = adm.kind, project = adm.project;
+  const ok = files.filter(f => fits(kind, f) && f.size <= MAX);
+  const skipped = files.length - ok.length;
+  ok.forEach(f => pending.push({
+    t: ++pseq, project, kind, file: f, label: f.name.replace(/\.[^.]+$/, ""),
+    preview: kind === "image" ? URL.createObjectURL(f) : null,
+  }));
+  setStatus(ok.length ? `${ok.length} file${ok.length > 1 ? "s" : ""} ready. Rename if you like, then click Save.` + (skipped ? ` ${skipped} skipped (wrong type or over 32 MB).` : "")
+    : `${skipped} file${skipped > 1 ? "s" : ""} skipped (wrong type or over 32 MB).`, !ok.length);
+  renderPending(); renderAdmin();
+}
+function dropPending(test) {
+  pending = pending.filter(p => { if (test(p)) { if (p.preview) URL.revokeObjectURL(p.preview); return false; } return true; });
+  renderPending(); renderAdmin();
+}
+function renderPending() {
+  const box = $("#adPending");
+  const list = pending.filter(p => p.project === adm.project && p.kind === adm.kind);
+  if (!list.length || $("#admin").hidden) { box.hidden = true; box.innerHTML = ""; return; }
+  const k = KINDS.find(x => x.key === adm.kind);
+  box.hidden = false;
+  box.innerHTML = `<div class="pend-head"><b>Ready to save · ${list.length}</b><span>Not saved yet. Rename if needed, then click Save.</span></div>` +
+    list.map(p => `<div class="pend-row">
+      ${p.preview ? `<img src="${esc(p.preview)}" alt="">` : `<span class="fi">${k.ico}</span>`}
+      <div><input class="pname" data-t="${p.t}" value="${esc(p.label)}" maxlength="120" aria-label="Name">
+        <div class="fm">${esc(p.file ? p.file.name + " · " + fmtSize(p.file.size) : p.url)}</div>
+        ${p.error ? `<div class="err">${esc(p.error)}</div>` : ""}</div>
+      <button class="btn sm danger" type="button" data-rm="${p.t}" ${saving ? "disabled" : ""}>Remove</button></div>`).join("") +
+    `<div class="pend-acts"><button class="btn" id="discardBtn" type="button" ${saving ? "disabled" : ""}>Discard</button>
+      <button class="btn gold" id="saveBtn" type="button" ${saving || !(db && (assets || k.key === "link")) ? "disabled" : ""}>${saving ? "Saving…" : `Save ${list.length} item${list.length > 1 ? "s" : ""}`}</button></div>`;
+}
+async function savePending() {
+  if (saving || !unlocked || !db) return;
+  const list = pending.filter(p => p.project === adm.project && p.kind === adm.kind);
+  if (!list.length) return;
+  saving = true; renderPending();
+  let done = 0, n = 0;
+  for (const p of list) {
+    n++; setStatus(`Saving ${n} of ${list.length}: ${p.label || "item"}…`);
+    try {
+      const label = (p.label || "").trim() || (p.file ? p.file.name : host(p.url));
+      if (p.file) {
+        if (!assets) throw new Error("Your account cannot upload files.");
+        const a = await assets.upload(p.file);
+        await db.collection("items").add({ project: p.project, kind: p.kind, label, assetId: a.id,
+          url: a.url || "/_blob/" + a.id, size: a.sizeBytes || p.file.size, type: a.contentType || p.file.type, createdAt: Date.now() });
+      } else {
+        await db.collection("items").add({ project: p.project, kind: "link", label, url: p.url, createdAt: Date.now() });
+      }
+      if (p.preview) URL.revokeObjectURL(p.preview);
+      pending = pending.filter(q => q !== p); done++;
+    } catch (err) { p.error = "Not saved: " + (err && err.message ? err.message : "error"); }
+  }
+  saving = false;
+  const failed = list.length - done;
+  setStatus(failed ? `${done} saved · ${failed} not saved (see below).` : `✓ ${done} item${done > 1 ? "s" : ""} saved.`, failed > 0);
+  renderPending(); renderAdmin();
+}
+$("#linkForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!unlocked) return;
+  const label = $("#lLabel").value.trim(), url = $("#lUrl").value.trim();
+  if (!url.startsWith("https://")) { setStatus("Links must start with https://", true); return; }
+  pending.push({ t: ++pseq, project: adm.project, kind: "link", url, label: label || host(url) });
+  $("#lLabel").value = ""; $("#lUrl").value = "";
+  setStatus("Link added to the list. Click Save to publish it.");
+  renderPending(); renderAdmin();
+  $("#lLabel").focus();
+});
+window.addEventListener("beforeunload", e => { if (pending.length) { e.preventDefault(); e.returnValue = ""; } });
+async function removeItem(id) {
+  const it = items.find(x => x.id === id); if (!it || !unlocked) return;
+  try {
+    await db.doc("items/" + id).delete();
+    if (it.assetId && assets) { try { await assets.delete(it.assetId); } catch {} }
+    setStatus(`Deleted “${it.label}”.`);
+  } catch (err) { setStatus("Could not delete: " + (err && err.message || "error"), true); }
+}
+
+/* ---------- image viewer ---------- */
+const lb = $("#lb"); let imgIdx = 0, imgProject = null;
+function openImg(n, pid) {
+  imgProject = pid || imgProject;
+  const list = itemsFor(imgProject, "image"); if (!list.length) return;
+  imgIdx = (n + list.length) % list.length;
+  const it = list[imgIdx];
+  $("#lbImg").src = safeUrl(it.url) || ""; $("#lbImg").alt = it.label;
+  $("#lbCap").textContent = it.label;
+  $("#lbCount").textContent = `${imgIdx + 1} / ${list.length}`;
+  $("#lbPrev").hidden = $("#lbNext").hidden = list.length < 2;
+  lb.classList.add("open"); document.body.style.overflow = "hidden"; $("#lbClose").focus();
+}
+function closeImg() { lb.classList.remove("open"); document.body.style.overflow = ""; }
+$("#lbClose").addEventListener("click", closeImg);
+$("#lbPrev").addEventListener("click", () => openImg(imgIdx - 1));
+$("#lbNext").addEventListener("click", () => openImg(imgIdx + 1));
+lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb-stage")) closeImg(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !gate.hidden) { $("#gateCancel").click(); return; }
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") closeImg();
+  else if (e.key === "ArrowLeft") openImg(imgIdx - 1);
+  else if (e.key === "ArrowRight") openImg(imgIdx + 1);
+});
+
+/* ---------- routing ---------- */
+function show(view) { ["home", "page", "admin"].forEach(v => $("#" + v).hidden = v !== view); }
+function onRoute() {
+  const h = location.hash.slice(1);
+  document.querySelectorAll("video").forEach(v => v.pause());
+  if (h !== "admin") shown.clear();
+  if (h === "admin") {
+    if (!unlocked) { show("home"); showGate(); return; }
+    route.project = null; show("admin"); document.title = "Admin Panel — Work Portfolio";
+    renderAdmin(); renderPending(); window.scrollTo(0, 0); return;
+  }
+  const m = h.match(/^project-([a-z0-9]+)$/);
+  const p = m && projects.find(x => x.id === m[1]);
+  if (p) {
+    if (route.project !== p.id) { route.project = p.id; route.kind = "pdf"; }
+    show("page"); renderProject(); window.scrollTo(0, 0);
+  } else {
+    const was = $("#home").hidden;
+    route.project = null; show("home");
+    document.title = "Work Portfolio — Fourth Pacific Holdings | Alvin Jampazar";
+    const target = h && document.getElementById(h);
+    if (target) target.scrollIntoView(); else if (was) window.scrollTo(0, 0);
+  }
+}
+window.addEventListener("hashchange", onRoute);
+$("#burger").addEventListener("click", () => { const o = $("#menu").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); });
+$("#menu").addEventListener("click", e => { if (e.target.tagName === "A") $("#menu").classList.remove("open"); });
+
+/* ---------- data ---------- */
+function refresh() {
+  renderHome();
+  if (route.project) renderProjectContent();
+  if (!$("#admin").hidden) renderAdmin();
+}
+async function connect() {
+  const use = window.claude && window.claude.use;
+  if (!use) { loaded = true; refresh(); return; }
+  [db, assets, userApi] = await Promise.all([use("db").catch(() => null), use("assets").catch(() => null), use("user").catch(() => null)]);
+  if (!db) { loaded = true; refresh(); return; }
+  // admin login saved by a password reset (falls back to the default login)
+  db.doc("config/admin").onSnapshot(s => {
+    const d = s.exists && s.data();
+    adminCfg = d && typeof d.user === "string" && typeof d.hash === "string" ? { user: d.user, hash: d.hash } : DEFAULT_ADMIN;
+  }, () => {});
+  if (credsOpen) watchCreds();
+  const timer = setTimeout(() => { if (!loaded) { loaded = true; refresh(); } }, 10000);
+  db.collection("items").onSnapshot(snap => {
+    items = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    if (!snap.metadata.fromCache) { loaded = true; clearTimeout(timer); }
+    refresh();
+  }, () => { loaded = true; clearTimeout(timer); refresh(); });
+}
+
+onRoute();
+refresh();
+connect();
+</script>
+</body>
+</html>
