@@ -1221,6 +1221,8 @@ document.addEventListener("keydown", e => {
 
 /* ---------- routing ---------- */
 function show(view) { ["home", "page", "admin"].forEach(v => $("#" + v).hidden = v !== view); }
+// If anything ever leaves all three views hidden, fall back to the home page.
+setInterval(() => { if ($("#home").hidden && $("#page").hidden && $("#admin").hidden) show("home"); }, 1500);
 function onRoute() {
   const h = location.hash.slice(1);
   // Links from Supabase emails (password reset) put a long code in the address.
@@ -1237,7 +1239,8 @@ function onRoute() {
   if (h === "admin") {
     if (!unlocked) { show("home"); if (authReady) showGate(); return; }
     route.project = null; show("admin"); document.title = "Admin Panel — Work Portfolio";
-    renderAdmin(); renderPending(); window.scrollTo(0, 0); return;
+    try { renderAdmin(); renderPending(); } catch (err) { setStatus("Something went wrong showing the admin panel: " + err.message, true); console.error(err); }
+    window.scrollTo(0, 0); return;
   }
   const m = h.match(/^project-([a-z0-9]+)$/);
   const p = m && projects.find(x => x.id === m[1]);
@@ -1261,8 +1264,8 @@ let unlocked = false, credsOpen = false, authReady = false;
 try { credsPass = sessionStorage.getItem("fph-creds") || ""; credsOpen = !!credsPass; } catch {}
 function setAdmin(session) {
   const was = unlocked;
-  unlocked = !!(session && session.user && session.user.email === ADMIN_EMAIL);
-  if (was !== unlocked) loadCreds().then(refresh);
+  unlocked = !!(session && session.user && String(session.user.email || "").toLowerCase() === ADMIN_EMAIL);
+  if (was !== unlocked) loadCreds().then(refresh).catch(() => {});
 }
 function refresh() {
   renderHome();
@@ -1277,16 +1280,25 @@ async function loadItems() {
 }
 async function connect() {
   if (!sb) { loaded = true; refresh(); return; }
+  // Supabase rule: never call the database directly inside this callback (it can lock up), so defer the work.
   sb.auth.onAuthStateChange((event, session) => {
-    if (event === "PASSWORD_RECOVERY") {
-      gate.hidden = false; showForm("#newPwForm"); $("#newPwErr").textContent = "";
-      setTimeout(() => $("#nPw").focus(), 30); return;
-    }
-    setAdmin(session);
+    setTimeout(() => {
+      if (event === "PASSWORD_RECOVERY") {
+        gate.hidden = false; showForm("#newPwForm"); $("#newPwErr").textContent = "";
+        setTimeout(() => $("#nPw").focus(), 30); return;
+      }
+      const was = unlocked;
+      setAdmin(session);
+      if (authReady && was !== unlocked) onRoute();
+    }, 0);
   });
-  const { data: { session } } = await sb.auth.getSession();
+  let session = null;
+  try {
+    const res = await Promise.race([sb.auth.getSession(), new Promise(r => setTimeout(() => r(null), 8000))]);
+    session = res && res.data ? res.data.session : null;
+  } catch {}
   setAdmin(session); authReady = true;
-  await Promise.all([loadItems(), loadCreds()]);
+  await Promise.all([loadItems(), loadCreds()]).catch(() => {});
   refresh(); onRoute();
   // safety net: never leave the page empty
   if ($("#home").hidden && $("#page").hidden && $("#admin").hidden) show("home");
