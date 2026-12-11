@@ -1223,7 +1223,15 @@ document.addEventListener("keydown", e => {
 function show(view) { ["home", "page", "admin"].forEach(v => $("#" + v).hidden = v !== view); }
 function onRoute() {
   const h = location.hash.slice(1);
-  if (/access_token=|error_description=|type=recovery/.test(h)) return; // auth link, handled by Supabase
+  // Links from Supabase emails (password reset) put a long code in the address.
+  if (/access_token=|type=recovery/.test(h)) { show(unlocked ? "admin" : "home"); if (unlocked) renderAdmin(); return; }
+  if (/error_description=|error_code=/.test(h)) {
+    const p = new URLSearchParams(h);
+    history.replaceState(null, "", location.pathname);
+    show("home"); gate.hidden = false; showForm("#resetForm");
+    $("#resetErr").textContent = (p.get("error_code") === "otp_expired" ? "That reset link has expired or was already used." : (p.get("error_description") || "That link didn't work.")) + " Send a new one below.";
+    return;
+  }
   document.querySelectorAll("video").forEach(v => v.pause());
   if (h !== "admin") shown.clear();
   if (h === "admin") {
@@ -1280,6 +1288,8 @@ async function connect() {
   setAdmin(session); authReady = true;
   await Promise.all([loadItems(), loadCreds()]);
   refresh(); onRoute();
+  // safety net: never leave the page empty
+  if ($("#home").hidden && $("#page").hidden && $("#admin").hidden) show("home");
   // live updates: refresh when anything changes, and when the tab comes back into view
   sb.channel("items-live").on("postgres_changes", { event: "*", schema: "public", table: "items" }, async () => { await loadItems(); refresh(); }).subscribe();
   document.addEventListener("visibilitychange", async () => { if (!document.hidden) { await Promise.all([loadItems(), loadCreds()]); refresh(); } });
